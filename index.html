@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Qiyanu Fikkiya — Full-Stack Web Developer</title>
+
+  <!-- Meta SEO & Open Graph untuk WhatsApp / LinkedIn -->
+  <meta name="description" content="Portofolio Muhammad Qiyanu Fikkiya — Full-Stack Web Developer (Frontend & Backend). Berpengalaman membangun aplikasi web responsif dengan Next.js, TypeScript, Laravel, dan MySQL." />
+  <meta name="keywords" content="Muhammad Qiyanu Fikkiya, Full-Stack Web Developer, Frontend Developer, Backend Developer, Next.js, Laravel, Portofolio" />
+  <meta name="author" content="Muhammad Qiyanu Fikkiya" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Muhammad Qiyanu Fikkiya — Full-Stack Web Developer" />
+  <meta property="og:description" content="Portofolio resmi Muhammad Qiyanu Fikkiya. Lulusan D3 Teknik Informatika UDINUS dengan pengalaman magang di PT Telkom Regional III Semarang." />
+
+  <!-- Favicon SVG Inisial MQ -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23171717'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='700' font-size='26'%3EMQ%3C/text%3E%3C/svg%3E" />
+
+  <!-- Font Inter dari Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN & Konfigurasi Font -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="min-h-screen bg-white text-neutral-900 font-sans antialiased">
+
+  <!-- ===================================================================== -->
+  <!-- HEADER & NAVIGASI ATAS                                                -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-neutral-200">
+    <div class="max-w-4xl mx-auto px-5 h-16 flex items-center justify-between">
+      <a href="#tentang" class="font-bold text-base tracking-tight text-neutral-900">
+        Muhammad Qiyanu Fikkiya
+      </a>
+
+      <!-- Menu Navigasi Desktop -->
+      <nav class="hidden sm:flex items-center gap-6 text-sm text-neutral-600">
+        <a href="#tentang" data-i18n="nav_about" class="hover:text-neutral-900 transition">Tentang</a>
+        <a href="#pengalaman" data-i18n="nav_exp" class="hover:text-neutral-900 transition">Pengalaman</a>
+        <a href="#proyek" data-i18n="nav_projects" class="hover:text-neutral-900 transition">Proyek</a>
+        <a href="#keahlian" data-i18n="nav_skills" class="hover:text-neutral-900 transition">Keahlian</a>
+        <a href="#sertifikat" data-i18n="nav_certs" class="hover:text-neutral-900 transition">Sertifikat</a>
+        <a href="#kontak" data-i18n="nav_contact" class="hover:text-neutral-900 transition">Kontak</a>
+
+        <!-- Tombol Ganti Bahasa Kecil di Samping Kontak -->
+        <button
+          id="lang-toggle-desktop"
+          type="button"
+          onclick="toggleLanguage()"
+          title="Ganti Bahasa / Switch Language"
+          class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-neutral-200 bg-neutral-50 hover:border-neutral-900 text-xs font-bold text-neutral-800 transition"
+        >
+          <span id="lang-id-desktop" class="text-neutral-900">ID</span>
+          <span class="text-neutral-300">/</span>
+          <span id="lang-en-desktop" class="text-neutral-400">EN</span>
+        </button>
+      </nav>
+
+      <!-- Tombol Bahasa & Hamburger Menu untuk Layar HP -->
+      <div class="flex items-center gap-2 sm:hidden">
+        <button
+          id="lang-toggle-mobile"
+          type="button"
+          onclick="toggleLanguage()"
+          class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-neutral-200 bg-neutral-50 text-xs font-bold text-neutral-800"
+        >
+          <span id="lang-id-mobile" class="text-neutral-900">ID</span>
+          <span class="text-neutral-300">/</span>
+          <span id="lang-en-mobile" class="text-neutral-400">EN</span>
+        </button>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="p-2 text-neutral-700 hover:text-neutral-900"
+          aria-label="Menu"
+        >
+          <svg id="icon-menu" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Dropdown Navigasi HP -->
+    <nav id="mobile-menu" class="hidden sm:hidden border-t border-neutral-200 bg-white px-5 py-3 space-y-2 text-sm">
+      <a href="#tentang" data-i18n="nav_about" class="mobile-link block py-1.5 text-neutral-700 hover:text-neutral-900 font-medium">Tentang</a>
+      <a href="#pengalaman" data-i18n="nav_exp" class="mobile-link block py-1.5 text-neutral-700 hover:text-neutral-900 font-medium">Pengalaman</a>
+      <a href="#proyek" data-i18n="nav_projects" class="mobile-link block py-1.5 text-neutral-700 hover:text-neutral-900 font-medium">Proyek</a>
+      <a href="#keahlian" data-i18n="nav_skills" class="mobile-link block py-1.5 text-neutral-700 hover:text-neutral-900 font-medium">Keahlian</a>
+      <a href="#sertifikat" data-i18n="nav_certs" class="mobile-link block py-1.5 text-neutral-700 hover:text-neutral-900 font-medium">Sertifikat</a>
+      <a href="#kontak" data-i18n="nav_contact" class="mobile-link block py-1.5 text-neutral-700 hover:text-neutral-900 font-medium">Kontak</a>
+    </nav>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- KONTEN UTAMA                                                          -->
+  <!-- ===================================================================== -->
+  <main class="max-w-4xl mx-auto px-5">
+
+    <!-- TAMPILAN UTAMA PORTOFOLIO -->
+    <div id="home-view">
+
+      <!-- 1. BAGIAN PROFIL / HERO -->
+      <section id="tentang" class="py-14 sm:py-20 border-b border-neutral-200">
+        <div class="flex items-center gap-2">
+          <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-neutral-900 leading-tight">
+            Muhammad Qiyanu Fikkiya
+          </h1>
+          <svg class="w-6 h-6 sm:w-7 sm:h-7 text-neutral-900 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-label="Terverifikasi">
+            <path fill-rule="evenodd" d="M8.603 3.799A4.49 4.49 0 0112 2.25c1.357 0 2.573.6 3.397 1.549a4.49 4.49 0 013.498 1.307 4.491 4.491 0 011.307 3.497A4.49 4.49 0 0121.75 12a4.49 4.49 0 01-1.549 3.397 4.491 4.491 0 01-1.307 3.497 4.491 4.491 0 01-3.497 1.307A4.49 4.49 0 0112 21.75a4.49 4.49 0 01-3.397-1.549 4.49 4.49 0 01-3.498-1.306 4.491 4.491 0 01-1.307-3.498A4.49 4.49 0 012.25 12c0-1.357.6-2.573 1.549-3.397a4.49 4.49 0 011.307-3.497 4.49 4.49 0 013.497-1.307zm7.007 6.387a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd" />
+          </svg>
+        </div>
+
+        <p class="mt-2 text-base sm:text-lg font-medium text-neutral-600">
+          Full-Stack Web Developer | Frontend &amp; Backend
+        </p>
+
+        <p data-i18n="hero_bio" class="mt-5 text-base leading-relaxed text-neutral-700 max-w-2xl">
+          Saya berfokus pada pengembangan web full-stack yang mencakup pembuatan antarmuka frontend responsif hingga perancangan logika backend dan database relasional. Lulusan D3 Teknik Informatika Universitas Dian Nuswantoro dengan pengalaman magang di PT Telkom Regional III Semarang. Saya terbiasa mengintegrasikan frontend dan backend secara menyeluruh serta memanfaatkan teknologi AI untuk menghadirkan aplikasi web yang terstruktur, cepat, dan siap digunakan.
+        </p>
+
+        <!-- Status Terbuka untuk Bekerja & Domisili -->
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2.5 mt-6 text-sm text-neutral-700">
+          <span class="inline-flex items-center gap-2 font-medium text-neutral-900">
+            <svg class="w-4 h-4 text-neutral-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect width="20" height="14" x="2" y="7" rx="2" ry="2" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16" />
+            </svg>
+            <span data-i18n="open_to_work">Terbuka untuk bekerja</span>
+          </span>
+
+          <span class="inline-flex items-center gap-1.5 text-neutral-600">
+            <svg class="w-4 h-4 text-neutral-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z" />
+              <circle cx="12" cy="11" r="2" />
+            </svg>
+            Demak, Jawa Tengah, Indonesia
+          </span>
+        </div>
+
+        <!-- Baris Ikon Sosial Media & Kontak Cepat (LinkedIn, GitHub, Email, WhatsApp) -->
+        <div class="flex flex-wrap items-center gap-3 mt-5">
+          <a
+            href="https://www.linkedin.com/in/muhammad-qiyanu-fikkiya"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            title="LinkedIn Muhammad Qiyanu Fikkiya"
+            class="w-11 h-11 rounded-xl border border-neutral-200 bg-white hover:border-neutral-900 hover:bg-neutral-50 text-neutral-800 flex items-center justify-center transition"
+          >
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+            </svg>
+          </a>
+
+          <a
+            href="https://github.com/muhammadqiyanu"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            title="GitHub Muhammad Qiyanu Fikkiya"
+            class="w-11 h-11 rounded-xl border border-neutral-200 bg-white hover:border-neutral-900 hover:bg-neutral-50 text-neutral-800 flex items-center justify-center transition"
+          >
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+              <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5c.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34c-.46-1.16-1.11-1.47-1.11-1.47c-.91-.62.07-.6.07-.6c1 .07 1.53 1.03 1.53 1.03c.87 1.52 2.34 1.07 2.91.83c.09-.65.35-1.09.63-1.34c-2.22-.25-4.55-1.11-4.55-4.92c0-1.11.38-2 1.03-2.71c-.1-.25-.45-1.29.1-2.64c0 0 .84-.27 2.75 1.02c.79-.22 1.65-.33 2.5-.33c.85 0 1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02c.55 1.35.2 2.39.1 2.64c.65.71 1.03 1.6 1.03 2.71c0 3.82-2.34 4.66-4.57 4.91c.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z" />
+            </svg>
+          </a>
+
+          <a
+            href="mailto:muhammadqiyanu3@gmail.com"
+            aria-label="Email"
+            title="Kirim Email: muhammadqiyanu3@gmail.com"
+            class="w-11 h-11 rounded-xl border border-neutral-200 bg-white hover:border-neutral-900 hover:bg-neutral-50 text-neutral-800 flex items-center justify-center transition"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <rect width="20" height="16" x="2" y="4" rx="2" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7" />
+            </svg>
+          </a>
+
+          <a
+            href="https://wa.me/6289512355553"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="WhatsApp"
+            title="WhatsApp: +62 895-1235-5553"
+            class="w-11 h-11 rounded-xl border border-neutral-200 bg-white hover:border-neutral-900 hover:bg-neutral-50 text-neutral-800 flex items-center justify-center transition"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Tombol Aksi Utama -->
+        <div class="flex flex-wrap items-center gap-3 mt-6">
+          <a
+            href="#proyek"
+            class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white text-sm font-semibold transition"
+          >
+            <span data-i18n="btn_view_projects">Lihat Proyek</span>
+          </a>
+
+          <a
+            href="https://wa.me/6289512355553"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-neutral-50 text-neutral-900 border border-neutral-300 text-sm font-medium transition"
+          >
+            <span data-i18n="btn_whatsapp">Hubungi WhatsApp</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+            </svg>
+          </a>
+
+          <button
+            id="copy-email-btn"
+            type="button"
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-neutral-50 text-neutral-900 border border-neutral-300 text-sm font-medium transition"
+          >
+            <svg id="copy-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect width="14" height="14" x="8" y="8" rx="2" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+            </svg>
+            <svg id="check-icon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5" />
+            </svg>
+            <span id="copy-email-text" data-i18n="btn_copy_email">Salin Email</span>
+          </button>
+
+          <a
+            href="img/CV_Muhammad_Qiyanu_Fikkiya.pdf"
+            download="CV_Muhammad_Qiyanu_Fikkiya.pdf"
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-neutral-50 text-neutral-900 border border-neutral-300 text-sm font-medium transition"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+            </svg>
+            <span data-i18n="btn_download_cv">Unduh CV</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 2. BAGIAN PENGALAMAN MAGANG & PENDIDIKAN -->
+      <section id="pengalaman" class="py-14 border-b border-neutral-200 space-y-12">
+        <!-- Pengalaman Magang -->
+        <div>
+          <h2 data-i18n="exp_heading" class="text-xl font-bold text-neutral-900 mb-6">Pengalaman Magang</h2>
+          <div class="space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+              <div>
+                <h3 class="text-base font-bold text-neutral-900">PT Telkom Regional III Semarang</h3>
+                <p data-i18n="exp_role" class="text-sm text-neutral-600">Magang Web Developer</p>
+              </div>
+              <span data-i18n="exp_period" class="text-sm text-neutral-500">Des 2024 &ndash; Apr 2025</span>
+            </div>
+
+            <ul class="list-disc pl-5 space-y-2 text-sm text-neutral-700 leading-relaxed">
+              <li data-i18n="exp_point_1">Membuat dan mengimplementasikan fitur baru pada sistem pendaftaran magang menggunakan PHP, Laravel MVC, dan MySQL sesuai kebutuhan user.</li>
+              <li data-i18n="exp_point_2">Mentransformasikan desain UI/UX dari System Analyst menjadi kode HTML5, CSS3, dan JavaScript untuk antarmuka yang responsif.</li>
+              <li data-i18n="exp_point_3">Melakukan debugging, pengujian perangkat lunak, dan monitoring database untuk menjaga performa aplikasi.</li>
+              <li data-i18n="exp_point_4">Berkolaborasi lintas tim bersama System Analyst dan Web Developer.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Pendidikan -->
+        <div>
+          <h2 data-i18n="edu_heading" class="text-xl font-bold text-neutral-900 mb-6">Pendidikan</h2>
+          <div class="space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+              <div>
+                <h3 class="text-base font-bold text-neutral-900">Universitas Dian Nuswantoro</h3>
+                <p data-i18n="edu_degree" class="text-sm text-neutral-600">D3 Teknik Informatika</p>
+              </div>
+              <span class="text-sm text-neutral-500">2022 &ndash; 2026</span>
+            </div>
+
+            <div class="p-4 rounded-lg bg-neutral-50 border border-neutral-200 text-sm">
+              <p data-i18n="edu_thesis_title" class="font-semibold text-neutral-900">
+                Tugas Akhir: &ldquo;Sistem Pendaftaran Magang PT Telkom Regional III Semarang Berbasis Website dan Mobile&rdquo;
+              </p>
+              <p data-i18n="edu_thesis_desc" class="text-neutral-700 mt-1.5 leading-relaxed">
+                Membangun sistem pendaftaran magang berbasis web dan mobile menggunakan PHP, Laravel, JavaScript, dan MySQL dengan penerapan konsep MVC, optimasi database relasional, serta tampilan responsif.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. BAGIAN PROYEK & PENGEMBANGAN -->
+      <section id="proyek" class="py-14 border-b border-neutral-200">
+        <div class="flex items-baseline justify-between mb-6">
+          <h2 data-i18n="projects_heading" class="text-2xl font-bold text-neutral-900">Proyek</h2>
+          <span data-i18n="projects_hint" class="text-xs text-neutral-500">Klik proyek untuk melihat detail</span>
+        </div>
+
+        <!-- Container Kartu Proyek (Diisi otomatis dari DATA_PROYEK di JavaScript) -->
+        <div id="project-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </section>
+
+      <!-- 4. BAGIAN KEAHLIAN -->
+      <section id="keahlian" class="py-14 border-b border-neutral-200 space-y-10">
+        <h2 data-i18n="skills_heading" class="text-2xl font-bold text-neutral-900">Keahlian</h2>
+
+        <!-- Bahasa Pemrograman -->
+        <div>
+          <h3 data-i18n="skill_cat_lang" class="text-lg font-bold text-neutral-900">Bahasa Pemrograman</h3>
+          <p data-i18n="skill_desc_lang" class="text-sm text-neutral-600 mt-1 mb-4">
+            Bahasa inti pemrograman yang digunakan dalam pengembangan frontend maupun backend.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <span class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-neutral-200 bg-white text-sm font-medium text-neutral-900">
+              <span class="w-5 h-5 rounded bg-yellow-400 text-neutral-950 text-[10px] font-bold flex items-center justify-center">JS</span>
+              JavaScript
+            </span>
+            <span class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-neutral-200 bg-white text-sm font-medium text-neutral-900">
+              <span class="w-5 h-5 rounded bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center">TS</span>
+              TypeScript
+            </span>
+            <span class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-neutral-200 bg-white text-sm font-medium text-neutral-900">
+              <span class="w-5 h-5 rounded bg-indigo-600 text-white text-[9px] font-bold flex items-center justify-center">PHP</span>
+              PHP
+            </span>
+          </div>
+        </div>
+
+        <!-- Frontend -->
+        <div>
+          <h3 class="text-lg font-bold text-neutral-900">Frontend</h3>
+          <p data-i18n="skill_desc_fe" class="text-sm text-neutral-600 mt-1 mb-4">
+            Teknologi markup, styling, dan framework UI untuk membangun antarmuka web responsif.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <span class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-neutral-200 bg-white text-sm font-medium text-neutral-900">
+              <span class="w-5 h-5 rounded bg-orange-500 text-white text-[10px] font-bold flex items-center justify-center">5</span>
+              HTML5
+            </span>
+            <span class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-neutral-200 bg-white text-sm font-medium text-neutral-900">
+              <span class="w-5 h-5 rounded bg-sky-600 text-white text-[10px] font-bold flex items-center justify-center">3</span>
+              CSS3
+            </span>
+            <span class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-neutral-200 bg-white text-sm font-medium text-neutral-900">
+              <span class="w-5 h-5 rounded bg-cyan-500 text-white text-[10px] font-bold flex items-center justify-center">TW</span>
+              Tailwind CSS
+            </span>
+            <span class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-neutral-200 bg-white text-sm font-medium text-neutral-900">
+              <span class="w-5 h-5 rounded bg-sky-500 text-white text-[10px] font-bold flex items-center justify-center">R</span>
+              React
+            </span>
+            <span class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-neutral-200 bg-white text-sm font-medium text-neutral-900">
+              <span class="w-5 h-5 rounded-full bg-neutral-900 text-white text-[10px] font-bold flex items-center justify-center">N</span>
+              Next.js
+            </span>
+            <span class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-neutral-200 bg-white text-sm font-medium text-neutral-900">
+              <span class="w-5 h-5 rounded bg-purple-600 text-white text-[10px] font-bold flex items-center justify-center">B</span>
+              Bootstrap
+            </span>
+          </div>
+        </div>
+
+        <!-- Backend & Arsitektur -->
+        <div>
+          <h3 data-i18n="skill_cat_be" class="text-lg font-bold text-neutral-900">Backend &amp; Arsitektur</h3>
+          <p data-i18n="skill_desc_be" class="text-sm text-neutral-600 mt-1 mb-4">
+            Framework dan konsep pengembangan sisi server untuk aplikasi web dan API.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <span class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-neutral-200 bg-white text-sm font-medium text-neutral-900">
+              <span class="w-5 h-5 rounded bg-red-600 text-white text-[10px] font-bold flex items-center justify-center">L</span>
+              Laravel
+            </span>
+            <span class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-neutral-200 bg-white text-sm font-medium text-neutral-900">
+              <span class="w-5 h-5 rounded bg-neutral-800 text-white text-[9px] font-bold flex items-center justify-center">API</span>
+              REST API
+            </span>
+            <span class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-neutral-200 bg-white text-sm font-medium text-neutral-900">
+              <span class="w-5 h-5 rounded bg-neutral-700 text-white text-[9px] font-bold flex items-center justify-center">MVC</span>
+              OOP &amp; MVC
+            </span>
+          </div>
+        </div>
+
+        <!-- Database -->
+        <div>
+          <h3 class="text-lg font-bold text-neutral-900">Database</h3>
+          <p data-i18n="skill_desc_db" class="text-sm text-neutral-600 mt-1 mb-4">
+            Sistem basis data dan layanan backend untuk penyimpanan serta pengelolaan data aplikasi.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <span class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-neutral-200 bg-white text-sm font-medium text-neutral-900">
+              <span class="w-5 h-5 rounded bg-emerald-600 text-white text-[10px] font-bold flex items-center justify-center">S</span>
+              Supabase
+            </span>
+            <span class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-neutral-200 bg-white text-sm font-medium text-neutral-900">
+              <span class="w-5 h-5 rounded bg-blue-700 text-white text-[9px] font-bold flex items-center justify-center">MY</span>
+              MySQL
+            </span>
+            <span class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-neutral-200 bg-white text-sm font-medium text-neutral-900">
+              <span class="w-5 h-5 rounded bg-slate-700 text-white text-[9px] font-bold flex items-center justify-center">SQL</span>
+              SQL Query
+            </span>
+          </div>
+        </div>
+
+        <!-- Infrastruktur & Tools -->
+        <div>
+          <h3 data-i18n="skill_cat_tools" class="text-lg font-bold text-neutral-900">Infrastruktur &amp; Tools</h3>
+          <p data-i18n="skill_desc_tools" class="text-sm text-neutral-600 mt-1 mb-4">
+            Version control, pengujian API, serta perangkat kerja sehari-hari.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <span class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-neutral-200 bg-white text-sm font-medium text-neutral-900">
+              <span class="w-5 h-5 rounded bg-orange-600 text-white text-[10px] font-bold flex items-center justify-center">G</span>
+              Git
+            </span>
+            <span class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-neutral-200 bg-white text-sm font-medium text-neutral-900">
+              <span class="w-5 h-5 rounded-full bg-neutral-900 text-white text-[9px] font-bold flex items-center justify-center">GH</span>
+              GitHub
+            </span>
+            <span class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-neutral-200 bg-white text-sm font-medium text-neutral-900">
+              <span class="w-5 h-5 rounded bg-orange-500 text-white text-[9px] font-bold flex items-center justify-center">PM</span>
+              Postman
+            </span>
+            <span class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-neutral-200 bg-white text-sm font-medium text-neutral-900">
+              <span class="w-5 h-5 rounded bg-blue-600 text-white text-[9px] font-bold flex items-center justify-center">VS</span>
+              VS Code
+            </span>
+            <span class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-neutral-200 bg-white text-sm font-medium text-neutral-900">
+              <span class="w-5 h-5 rounded bg-sky-700 text-white text-[9px] font-bold flex items-center justify-center">MS</span>
+              Microsoft Office
+            </span>
+          </div>
+        </div>
+
+        <!-- Artificial Intelligence (AI) -->
+        <div>
+          <h3 class="text-lg font-bold text-neutral-900">Artificial Intelligence (AI)</h3>
+          <p data-i18n="skill_desc_ai" class="text-sm text-neutral-600 mt-1 mb-4">
+            Pemanfaatan asisten AI untuk mempercepat penulisan kode, debugging, analisis masalah, dan produktivitas kerja.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <span class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-neutral-200 bg-white text-sm font-medium text-neutral-900">
+              <span class="w-5 h-5 rounded bg-violet-600 text-white text-[9px] font-bold flex items-center justify-center">PE</span>
+              Prompt Engineering
+            </span>
+            <span class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-neutral-200 bg-white text-sm font-medium text-neutral-900">
+              <span class="w-5 h-5 rounded bg-emerald-600 text-white text-[9px] font-bold flex items-center justify-center">AI</span>
+              AI Coding Assistant
+            </span>
+            <span class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-neutral-200 bg-white text-sm font-medium text-neutral-900">
+              <span class="w-5 h-5 rounded bg-blue-600 text-white text-[9px] font-bold flex items-center justify-center">CP</span>
+              Microsoft Copilot
+            </span>
+            <span class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-neutral-200 bg-white text-sm font-medium text-neutral-900">
+              <span class="w-5 h-5 rounded bg-neutral-900 text-white text-[9px] font-bold flex items-center justify-center">LLM</span>
+              Integrasi AI / LLM
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. BAGIAN SERTIFIKAT -->
+      <section id="sertifikat" class="py-14 border-b border-neutral-200">
+        <div class="flex items-baseline justify-between mb-6">
+          <h2 data-i18n="certs_heading" class="text-2xl font-bold text-neutral-900">Sertifikat</h2>
+          <span data-i18n="certs_hint" class="text-xs text-neutral-500">Klik sertifikat untuk melihat detail</span>
+        </div>
+
+        <!-- Container Daftar Kartu Sertifikat (Diisi otomatis dari DATA_SERTIFIKAT) -->
+        <div id="certificate-cards-list" class="space-y-4"></div>
+      </section>
+
+      <!-- 6. BAGIAN KONTAK -->
+      <section id="kontak" class="py-14">
+        <h2 data-i18n="contact_heading" class="text-xl font-bold text-neutral-900 mb-2">Kontak</h2>
+        <p data-i18n="contact_desc" class="text-sm text-neutral-600 mb-6">
+          Silakan hubungi saya melalui WhatsApp, email, LinkedIn, maupun GitHub untuk diskusi pekerjaan maupun pembuatan website.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+          <a
+            href="https://wa.me/6289512355553"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="p-4 rounded-xl border border-neutral-200 hover:border-neutral-900 transition"
+          >
+            <span data-i18n="contact_wa" class="text-xs text-neutral-500 block">WhatsApp / Telepon</span>
+            <span class="font-bold text-neutral-900 mt-0.5 block">+62 895-1235-5553</span>
+          </a>
+
+          <a
+            href="mailto:muhammadqiyanu3@gmail.com"
+            class="p-4 rounded-xl border border-neutral-200 hover:border-neutral-900 transition"
+          >
+            <span class="text-xs text-neutral-500 block">Email</span>
+            <span class="font-bold text-neutral-900 mt-0.5 block truncate">muhammadqiyanu3@gmail.com</span>
+          </a>
+
+          <a
+            href="https://www.linkedin.com/in/muhammad-qiyanu-fikkiya"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="p-4 rounded-xl border border-neutral-200 hover:border-neutral-900 transition"
+          >
+            <span class="text-xs text-neutral-500 block">LinkedIn</span>
+            <span class="font-bold text-neutral-900 mt-0.5 block truncate">Muhammad Qiyanu Fikkiya</span>
+          </a>
+
+          <a
+            href="https://github.com/muhammadqiyanu"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="p-4 rounded-xl border border-neutral-200 hover:border-neutral-900 transition"
+          >
+            <span class="text-xs text-neutral-500 block">GitHub</span>
+            <span class="font-bold text-neutral-900 mt-0.5 block truncate">@muhammadqiyanu</span>
+          </a>
+        </div>
+      </section>
+
+    </div>
+    <!-- AKHIR TAMPILAN UTAMA PORTOFOLIO -->
+
+    <!-- TAMPILAN DETAIL PROYEK (MUNCUL SAAT SALAH SATU PROYEK DIKLIK) -->
+    <div id="project-detail-view" class="hidden py-8 sm:py-12"></div>
+
+    <!-- TAMPILAN DETAIL SERTIFIKAT (MUNCUL SAAT SALAH SATU SERTIFIKAT DIKLIK) -->
+    <div id="certificate-detail-view" class="hidden py-8 sm:py-12"></div>
+
+  </main>
+
+  <!-- MODAL ZOOM GAMBAR SERTIFIKAT (SAAT TOMBOL LIHAT KREDENSIAL DIKLIK) -->
+  <div id="cert-lightbox" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full p-4 sm:p-5 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 mb-3 border-b border-neutral-200">
+        <h3 id="cert-lightbox-title" class="text-sm font-bold text-neutral-900">Preview Sertifikat</h3>
+        <button
+          type="button"
+          onclick="closeCertLightbox()"
+          data-i18n="btn_close"
+          class="px-3 py-1 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-xs font-semibold text-neutral-800"
+        >
+          Tutup
+        </button>
+      </div>
+      <div class="bg-neutral-50 rounded-xl overflow-hidden border border-neutral-200">
+        <img id="cert-lightbox-img" src="" alt="Sertifikat" class="w-full h-auto max-h-[75vh] object-contain mx-auto" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-neutral-200 py-8 text-xs text-neutral-500">
+    <div class="max-w-4xl mx-auto px-5 flex flex-col items-center gap-4">
+      <!-- Ikon Tautan Sosial di Footer -->
+      <div class="flex items-center gap-3">
+        <a
+          href="https://www.linkedin.com/in/muhammad-qiyanu-fikkiya"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
+          class="w-10 h-10 rounded-xl border border-neutral-200 bg-white hover:border-neutral-900 text-neutral-800 flex items-center justify-center transition"
+        >
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+          </svg>
+        </a>
+
+        <a
+          href="https://github.com/muhammadqiyanu"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub"
+          class="w-10 h-10 rounded-xl border border-neutral-200 bg-white hover:border-neutral-900 text-neutral-800 flex items-center justify-center transition"
+        >
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+            <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5c.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34c-.46-1.16-1.11-1.47-1.11-1.47c-.91-.62.07-.6.07-.6c1 .07 1.53 1.03 1.53 1.03c.87 1.52 2.34 1.07 2.91.83c.09-.65.35-1.09.63-1.34c-2.22-.25-4.55-1.11-4.55-4.92c0-1.11.38-2 1.03-2.71c-.1-.25-.45-1.29.1-2.64c0 0 .84-.27 2.75 1.02c.79-.22 1.65-.33 2.5-.33c.85 0 1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02c.55 1.35.2 2.39.1 2.64c.65.71 1.03 1.6 1.03 2.71c0 3.82-2.34 4.66-4.57 4.91c.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z" />
+          </svg>
+        </a>
+
+        <a
+          href="mailto:muhammadqiyanu3@gmail.com"
+          aria-label="Email"
+          class="w-10 h-10 rounded-xl border border-neutral-200 bg-white hover:border-neutral-900 text-neutral-800 flex items-center justify-center transition"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <rect width="20" height="16" x="2" y="4" rx="2" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7" />
+          </svg>
+        </a>
+      </div>
+
+      <span>&copy; 2026 Muhammad Qiyanu Fikkiya</span>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- SCRIPT JAVASCRIPT INTERAKSI                                           -->
+  <!-- ===================================================================== -->
+  <script>
+    // =======================================================================
+    // KONFIGURASI BAHASA (ID / EN) & KAMUS TERJEMAHAN
+    // =======================================================================
+    let currentLang = 'id';
+
+    const I18N = {
+      id: {
+        nav_about: 'Tentang',
+        nav_exp: 'Pengalaman',
+        nav_projects: 'Proyek',
+        nav_skills: 'Keahlian',
+        nav_certs: 'Sertifikat',
+        nav_contact: 'Kontak',
+        hero_bio:
+          'Saya berfokus pada pengembangan web full-stack yang mencakup pembuatan antarmuka frontend responsif hingga perancangan logika backend dan database relasional. Lulusan D3 Teknik Informatika Universitas Dian Nuswantoro dengan pengalaman magang di PT Telkom Regional III Semarang. Saya terbiasa mengintegrasikan frontend dan backend secara menyeluruh serta memanfaatkan teknologi AI untuk menghadirkan aplikasi web yang terstruktur, cepat, dan siap digunakan.',
+        open_to_work: 'Terbuka untuk bekerja',
+        btn_view_projects: 'Lihat Proyek',
+        btn_whatsapp: 'Hubungi WhatsApp',
+        btn_copy_email: 'Salin Email',
+        btn_email_copied: 'Email Tersalin',
+        btn_download_cv: 'Unduh CV',
+        exp_heading: 'Pengalaman Magang',
+        exp_role: 'Magang Web Developer',
+        exp_period: 'Des 2024 – Apr 2025',
+        exp_point_1:
+          'Membuat dan mengimplementasikan fitur baru pada sistem pendaftaran magang menggunakan PHP, Laravel MVC, dan MySQL sesuai kebutuhan user.',
+        exp_point_2:
+          'Mentransformasikan desain UI/UX dari System Analyst menjadi kode HTML5, CSS3, dan JavaScript untuk antarmuka yang responsif.',
+        exp_point_3:
+          'Melakukan debugging, pengujian perangkat lunak, dan monitoring database untuk menjaga performa aplikasi.',
+        exp_point_4: 'Berkolaborasi lintas tim bersama System Analyst dan Web Developer.',
+        edu_heading: 'Pendidikan',
+        edu_degree: 'D3 Teknik Informatika',
+        edu_thesis_title:
+          'Tugas Akhir: “Sistem Pendaftaran Magang PT Telkom Regional III Semarang Berbasis Website dan Mobile”',
+        edu_thesis_desc:
+          'Membangun sistem pendaftaran magang berbasis web dan mobile menggunakan PHP, Laravel, JavaScript, dan MySQL dengan penerapan konsep MVC, optimasi database relasional, serta tampilan responsif.',
+        projects_heading: 'Proyek',
+        projects_hint: 'Klik proyek untuk melihat detail',
+        skills_heading: 'Keahlian',
+        skill_cat_lang: 'Bahasa Pemrograman',
+        skill_desc_lang:
+          'Bahasa inti pemrograman yang digunakan dalam pengembangan frontend maupun backend.',
+        skill_desc_fe:
+          'Teknologi markup, styling, dan framework UI untuk membangun antarmuka web responsif.',
+        skill_cat_be: 'Backend & Arsitektur',
+        skill_desc_be:
+          'Framework dan konsep pengembangan sisi server untuk aplikasi web dan API.',
+        skill_desc_db:
+          'Sistem basis data dan layanan backend untuk penyimpanan serta pengelolaan data aplikasi.',
+        skill_cat_tools: 'Infrastruktur & Tools',
+        skill_desc_tools: 'Version control, pengujian API, serta perangkat kerja sehari-hari.',
+        skill_desc_ai:
+          'Pemanfaatan asisten AI untuk mempercepat penulisan kode, debugging, analisis masalah, dan produktivitas kerja.',
+        certs_heading: 'Sertifikat',
+        certs_hint: 'Klik sertifikat untuk melihat detail',
+        contact_heading: 'Kontak',
+        contact_desc:
+          'Silakan hubungi saya melalui WhatsApp, email, LinkedIn, maupun GitHub untuk diskusi pekerjaan maupun pembuatan website.',
+        contact_wa: 'WhatsApp / Telepon',
+        btn_close: 'Tutup',
+        breadcrumb_home: 'Beranda',
+        breadcrumb_projects: 'Proyek',
+        breadcrumb_certs: 'Sertifikat',
+        proj_specs: 'Spesifikasi Proyek',
+        proj_year: 'Tahun',
+        proj_role: 'Peran',
+        proj_client: 'Klien / Kategori',
+        proj_platform: 'Platform',
+        proj_summary: 'Ringkasan Proyek',
+        proj_problem: 'Latar Belakang Masalah',
+        proj_solution: 'Solusi yang Dibangun',
+        proj_result: 'Hasil & Dampak',
+        proj_tech: 'Teknologi yang Digunakan',
+        proj_demo: 'Kunjungi Live Demo',
+        proj_internal_note: 'Aplikasi ini bersifat internal perusahaan sehingga tidak memiliki tautan publik.',
+        cert_credential: 'Lihat Sertifikat / Kredensial'
+      },
+      en: {
+        nav_about: 'About',
+        nav_exp: 'Experience',
+        nav_projects: 'Projects',
+        nav_skills: 'Skills',
+        nav_certs: 'Certificates',
+        nav_contact: 'Contact',
+        hero_bio:
+          'I focus on full-stack web development covering responsive frontend interfaces, backend server logic, and relational database architecture. A Diploma (D3) graduate in Informatics Engineering from Universitas Dian Nuswantoro with internship experience at PT Telkom Regional III Semarang. I specialize in end-to-end frontend and backend integration while leveraging AI technologies to build structured, fast, and reliable web applications.',
+        open_to_work: 'Open to work',
+        btn_view_projects: 'View Projects',
+        btn_whatsapp: 'Contact WhatsApp',
+        btn_copy_email: 'Copy Email',
+        btn_email_copied: 'Email Copied',
+        btn_download_cv: 'Download CV',
+        exp_heading: 'Internship Experience',
+        exp_role: 'Web Developer Intern',
+        exp_period: 'Dec 2024 – Apr 2025',
+        exp_point_1:
+          'Developed and implemented new features in the internship registration system using PHP, Laravel MVC, and MySQL based on user requirements.',
+        exp_point_2:
+          'Transformed UI/UX designs from System Analysts into clean HTML5, CSS3, and JavaScript code for responsive interfaces.',
+        exp_point_3:
+          'Conducted debugging, software testing, and database monitoring to maintain optimal application performance.',
+        exp_point_4: 'Collaborated cross-functionally with System Analysts and Web Developers.',
+        edu_heading: 'Education',
+        edu_degree: 'Associate Degree (D3) in Informatics Engineering',
+        edu_thesis_title:
+          'Final Project: “Web and Mobile-Based Internship Registration System for PT Telkom Regional III Semarang”',
+        edu_thesis_desc:
+          'Built a web and mobile internship registration system using PHP, Laravel, JavaScript, and MySQL applying MVC architecture, relational database optimization, and responsive UI.',
+        projects_heading: 'Projects',
+        projects_hint: 'Click a project to view details',
+        skills_heading: 'Skills',
+        skill_cat_lang: 'Programming Languages',
+        skill_desc_lang:
+          'Core programming languages used across both frontend and backend development.',
+        skill_desc_fe:
+          'Markup, styling, and UI frameworks used to build responsive web interfaces.',
+        skill_cat_be: 'Backend & Architecture',
+        skill_desc_be:
+          'Server-side frameworks and architectural concepts for web applications and APIs.',
+        skill_desc_db:
+          'Database systems and backend services for storing and managing application data.',
+        skill_cat_tools: 'Infrastructure & Tools',
+        skill_desc_tools: 'Version control, API testing, and daily development tools.',
+        skill_desc_ai:
+          'Leveraging AI assistants to accelerate coding, debugging, problem analysis, and workflow productivity.',
+        certs_heading: 'Certificates',
+        certs_hint: 'Click a certificate to view details',
+        contact_heading: 'Contact',
+        contact_desc:
+          'Feel free to reach out via WhatsApp, email, LinkedIn, or GitHub for job opportunities or web development inquiries.',
+        contact_wa: 'WhatsApp / Phone',
+        btn_close: 'Close',
+        breadcrumb_home: 'Home',
+        breadcrumb_projects: 'Projects',
+        breadcrumb_certs: 'Certificates',
+        proj_specs: 'Project Specifications',
+        proj_year: 'Year',
+        proj_role: 'Role',
+        proj_client: 'Client / Category',
+        proj_platform: 'Platform',
+        proj_summary: 'Project Summary',
+        proj_problem: 'Problem Statement',
+        proj_solution: 'Built Solution',
+        proj_result: 'Outcome & Impact',
+        proj_tech: 'Technologies Used',
+        proj_demo: 'Visit Live Demo',
+        proj_internal_note: 'This is an internal company application and does not have a public link.',
+        cert_credential: 'View Certificate / Credential'
+      }
+    };
+
+    // =======================================================================
+    // DATA PROYEK (3 PROYEK ASLI — DWIBAHASA ID & EN)
+    // =======================================================================
+    const DATA_PROYEK = [
+      {
+        id: 'kostku-app',
+        title: {
+          id: 'KostKu — Sistem Manajemen & Pemesanan Kost',
+          en: 'KostKu — Boarding House Operations & Property SaaS'
+        },
+        shortDesc: {
+          id: 'Platform SaaS manajemen operasional kost dan properti berbasis web dengan Role-Based Access Control untuk Pemilik Kost dan Penghuni.',
+          en: 'Web-based boarding house and property operations SaaS platform with Role-Based Access Control for Boarding House Owners and Tenants.'
+        },
+        images: ['img/kos.jpg', 'img/owner.jpg', 'img/penghuni.jpg'],
+        year: '2026',
+        role: {
+          id: 'Full-Stack Web Developer',
+          en: 'Full-Stack Web Developer'
+        },
+        client: {
+          id: 'Proyek Mandiri (KostKu App)',
+          en: 'Personal Project (KostKu App)'
+        },
+        platform: {
+          id: 'Website (Desktop & Mobile)',
+          en: 'Website (Desktop & Mobile)'
+        },
+        summary: {
+          id: 'KostKu adalah platform SaaS manajemen operasional kost dan properti berbasis web dengan sistem kontrol akses berbasis peran (Role-Based Access Control) untuk Pemilik Kost dan Penghuni. Aplikasi ini mendigitalisasi pengelolaan unit kamar, aktivasi penghuni melalui kode undangan unik, penagihan sewa dengan pembayaran QRIS, pencatatan arus kas, hingga penanganan tiket komplain dalam satu dashboard terpadu.',
+          en: 'KostKu is a web-based boarding house and property operations SaaS platform featuring Role-Based Access Control for Boarding House Owners and Tenants. The application digitizes room unit management, tenant activation via unique invitation codes, rent billing with QRIS payments, cash flow tracking, and complaint ticket handling in a single unified dashboard.'
+        },
+        problem: {
+          id: 'Pengelolaan kost secara konvensional dengan pencatatan manual rentan menyebabkan keterlambatan rekap pembayaran sewa, ketidakjelasan status hunian kamar, pencatatan pemasukan dan pengeluaran yang tidak terstruktur, serta lambatnya tindak lanjut keluhan fasilitas dari penghuni.',
+          en: 'Conventional boarding house management using manual records is prone to delayed rent payment reconciliation, unclear room occupancy statuses, unstructured income and expense tracking, and slow follow-up on facility complaints from tenants.'
+        },
+        solution: {
+          id: 'Membangun aplikasi web fullstack responsif menggunakan Next.js (App Router), TypeScript, dan Tailwind CSS yang terintegrasi dengan Prisma ORM dan database PostgreSQL (Neon) serta diamankan dengan autentikasi berbasis JWT (jose & bcryptjs). Sistem memisahkan portal masuk antara Pemilik Kost (pengelolaan unit, kode undangan, laporan keuangan) dan Penghuni (registrasi via kode kamar, pembayaran QRIS, pelaporan kendala), lalu di-deploy secara production di Vercel.',
+          en: 'Built a responsive fullstack web application using Next.js (App Router), TypeScript, and Tailwind CSS integrated with Prisma ORM and PostgreSQL (Neon) database, secured with JWT-based authentication (jose & bcryptjs). The system separates login portals between Boarding House Owners (unit management, invitation codes, financial reports) and Tenants (room code registration, QRIS payments, issue reporting), deployed in production on Vercel.'
+        },
+        result: {
+          id: 'Pemilik kost dapat memantau tingkat okupansi kamar, arus kas bersih, dan tiket keluhan secara real-time dari satu dashboard terpusat, sementara penghuni mendapatkan transparansi tagihan bulanan, kemudahan pembayaran digital, serta jalur pelaporan fasilitas yang terdokumentasi.',
+          en: 'Boarding house owners can monitor room occupancy rates, net cash flow, and complaint tickets in real-time from a centralized dashboard, while tenants gain monthly billing transparency, convenient digital payments, and documented facility reporting channels.'
+        },
+        tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Prisma ORM', 'PostgreSQL (Neon)', 'JWT Auth', 'Vercel'],
+        isInternal: false,
+        demoUrl: 'https://kostku-app-gamma.vercel.app'
+      },
+      {
+        id: 'cutz-barbershop',
+        title: 'CUTZ — Barbershop Management System',
+        shortDesc: {
+          id: 'Aplikasi web reservasi potong rambut pelanggan dan dashboard pengelolaan booking barbershop.',
+          en: 'Customer haircut reservation web application and barbershop booking management dashboard.'
+        },
+        images: ['img/barber.jpg', 'img/booking.jpg', 'img/admin.jpg'],
+        year: '2026',
+        role: {
+          id: 'Frontend & Web Developer',
+          en: 'Frontend & Web Developer'
+        },
+        client: {
+          id: 'Proyek Mandiri (CUTZ Barbershop)',
+          en: 'Personal Project (CUTZ Barbershop)'
+        },
+        platform: {
+          id: 'Website (Desktop & Mobile)',
+          en: 'Website (Desktop & Mobile)'
+        },
+        summary: {
+          id: 'CUTZ adalah sistem manajemen barbershop berbasis web yang menggabungkan halaman pemesanan pelanggan dan panel admin dalam satu aplikasi responsif. Pelanggan dapat memilih paket layanan, menentukan jadwal, dan mengecek status booking melalui nomor WhatsApp.',
+          en: 'CUTZ is a web-based barbershop management system that combines a customer booking page and an admin panel into one responsive application. Customers can select service packages, schedule appointments, and track their booking status via WhatsApp number.'
+        },
+        problem: {
+          id: 'Pencatatan jadwal potong rambut dan rekap transaksi harian secara manual sering menyebabkan bentrok jam booking serta menyulitkan pemilik usaha memantau status antrean dan pendapatan.',
+          en: 'Manual haircut scheduling and daily transaction tracking often caused overlapping bookings and made it difficult for the business owner to monitor queue status and revenue.'
+        },
+        solution: {
+          id: 'Membangun antarmuka pengguna responsif berbasis HTML5, CSS3, Tailwind CSS, dan JavaScript yang terhubung langsung dengan dashboard admin melalui penyimpanan LocalStorage serta di-deploy secara publik di GitHub Pages.',
+          en: 'Built a responsive user interface using HTML5, CSS3, Tailwind CSS, and JavaScript directly connected to an admin dashboard via LocalStorage and deployed publicly on GitHub Pages.'
+        },
+        result: {
+          id: 'Pelanggan dapat melakukan pemesanan dan memantau status antrean secara mandiri, sementara admin dapat mengonfirmasi jadwal, mengelola daftar layanan, serta melihat laporan pendapatan secara real-time.',
+          en: 'Customers can book appointments and check queue status independently, while admins can confirm schedules, manage services, and view real-time revenue reports.'
+        },
+        tech: ['HTML5', 'CSS3', 'Tailwind CSS', 'JavaScript', 'LocalStorage', 'GitHub Pages'],
+        isInternal: false,
+        demoUrl: 'https://muhammadqiyanu.github.io/cutz-barbershop/'
+      },
+      {
+        id: 'sistem-pendaftaran-magang',
+        title: {
+          id: 'Sistem Pendaftaran Magang',
+          en: 'Internship Registration System'
+        },
+        shortDesc: {
+          id: 'Sistem informasi berbasis web untuk pendaftaran peserta magang, verifikasi berkas, dan pengelolaan data oleh admin.',
+          en: 'Web-based information system for internship applicant registration, document verification, and admin data management.'
+        },
+        images: ['img/awal.jpg', 'img/tengah.jpg', 'img/aadmin.jpg'],
+        year: '2025 – 2026',
+        role: {
+          id: 'Full-Stack Web Developer',
+          en: 'Full-Stack Web Developer'
+        },
+        client: {
+          id: 'Proyek Pengembangan Web',
+          en: 'Web Development Project'
+        },
+        platform: {
+          id: 'Website (Desktop & Mobile)',
+          en: 'Website (Desktop & Mobile)'
+        },
+        summary: {
+          id: 'Sistem Pendaftaran Magang memfasilitasi calon peserta magang untuk mendaftar dan mengunggah berkas persyaratan secara daring, sekaligus menyediakan dashboard admin untuk memverifikasi pengajuan dan memantau kuota penerimaan.',
+          en: 'The Internship Registration System enables prospective interns to register and upload required documents online, while providing an admin dashboard to verify applications and monitor acceptance quotas.'
+        },
+        problem: {
+          id: 'Proses pendaftaran magang yang masih mengandalkan pengiriman berkas manual membuat rekapitulasi data pelamar memakan waktu dan menyulitkan pemantauan status seleksi.',
+          en: 'Manual document submissions for internship applications made applicant data recapitulation time-consuming and complicated selection status tracking.'
+        },
+        solution: {
+          id: 'Mengembangkan aplikasi web modern menggunakan Next.js, React, TypeScript, dan Tailwind CSS dengan integrasi database serta autentikasi berbasis Supabase, lalu melakukan deployment di Vercel.',
+          en: 'Developed a modern web application using Next.js, React, TypeScript, and Tailwind CSS with Supabase database and authentication integration, deployed on Vercel.'
+        },
+        result: {
+          id: 'Alur pendaftaran peserta menjadi lebih terstruktur dan transparan, sementara admin dapat memvalidasi berkas pendaftar serta memperbarui status penerimaan dalam satu dashboard terpusat.',
+          en: 'Applicant registration workflows became more structured and transparent, while admins can validate applicant files and update acceptance statuses from a centralized dashboard.'
+        },
+        tech: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Vercel'],
+        isInternal: false,
+        demoUrl: 'https://website-magang-zeta.vercel.app'
+      }
+    ];
+
+    // =======================================================================
+    // DATA SERTIFIKAT (4 SERTIFIKAT ASLI DARI FOLDER IMG — DWIBAHASA ID & EN)
+    // =======================================================================
+    const DATA_SERTIFIKAT = [
+      {
+        id: 'cert-next',
+        title: {
+          id: 'FullStack Next.js Developer',
+          en: 'FullStack Next.js Developer'
+        },
+        category: {
+          id: 'Sertifikat Kelulusan Course',
+          en: 'Course Completion Certificate'
+        },
+        date: '2026',
+        issuer: 'SantriKoding.com',
+        logoHtml: `
+          <div class="w-10 h-10 rounded-lg bg-neutral-900 text-white font-bold text-xs flex items-center justify-center">
+            N
+          </div>
+        `,
+        aboutTitle: {
+          id: 'Tentang Sertifikat Ini',
+          en: 'About This Certificate'
+        },
+        description: {
+          id: 'Sertifikat kelulusan praktek course "FullStack Next.js Developer" dari SantriKoding.com (ID Sertifikat: SK-1M45VATLMAPKGIO) yang membahas pembangunan aplikasi web full-stack modern menggunakan Next.js, pengelolaan database, integrasi API, hingga deployment.',
+          en: 'Practical completion certificate for the "FullStack Next.js Developer" course from SantriKoding.com (Certificate ID: SK-1M45VATLMAPKGIO) covering modern full-stack web application development with Next.js, database management, API integration, and deployment.'
+        },
+        image: 'img/next.jpeg',
+        credentialUrl: ''
+      },
+      {
+        id: 'cert-react',
+        title: {
+          id: 'FullStack Developer dengan Golang dan React',
+          en: 'FullStack Developer with Golang and React'
+        },
+        category: {
+          id: 'Sertifikat Kelulusan Praktek',
+          en: 'Practical Completion Certificate'
+        },
+        date: '2026',
+        issuer: 'SantriKoding.com',
+        logoHtml: `
+          <div class="w-10 h-10 rounded-lg bg-sky-500 text-white font-bold text-xs flex items-center justify-center">
+            R
+          </div>
+        `,
+        aboutTitle: {
+          id: 'Tentang Sertifikat Ini',
+          en: 'About This Certificate'
+        },
+        description: {
+          id: 'Sertifikat kelulusan praktek dari ebook "FullStack Developer dengan Golang dan React" yang diterbitkan oleh SantriKoding.com (ID Sertifikat: SK-IMSY6JQDP3N4G1Z), mencakup pengembangan backend REST API menggunakan Golang serta antarmuka frontend interaktif dengan React.',
+          en: 'Practical completion certificate for "FullStack Developer with Golang and React" issued by SantriKoding.com (Certificate ID: SK-IMSY6JQDP3N4G1Z), covering REST API backend development with Golang and interactive frontend interfaces with React.'
+        },
+        image: 'img/react.jpeg',
+        credentialUrl: ''
+      },
+      {
+        id: 'cert-toefl',
+        title: {
+          id: 'TOEFL Prediction Test (Skor 570)',
+          en: 'TOEFL Prediction Test (Score 570)'
+        },
+        category: {
+          id: 'Certificate of Achievement',
+          en: 'Certificate of Achievement'
+        },
+        date: {
+          id: '31 Jan 2026 – 31 Jan 2028',
+          en: 'Jan 31, 2026 – Jan 31, 2028'
+        },
+        issuer: 'Central Course Kampung Inggris',
+        logoHtml: `
+          <div class="w-10 h-10 rounded-lg bg-blue-950 text-amber-400 font-bold text-[10px] tracking-tight flex items-center justify-center">
+            TOEFL
+          </div>
+        `,
+        aboutTitle: {
+          id: 'Tentang Sertifikat Ini',
+          en: 'About This Certificate'
+        },
+        description: {
+          id: 'Certificate of Achievement TOEFL Prediction Test dari Central Course Kampung Inggris, Pare, Kediri (No. Registrasi: 2601208891) dengan pencapaian total skor 570 (Listening Comprehension: 55, Structure & Written Expression: 63, Reading Comprehension: 53).',
+          en: 'Certificate of Achievement for the TOEFL Prediction Test from Central Course Kampung Inggris, Pare, Kediri (Registration No.: 2601208891) with a total score of 570 (Listening Comprehension: 55, Structure & Written Expression: 63, Reading Comprehension: 53).'
+        },
+        image: 'img/toefl.jpeg',
+        credentialUrl: ''
+      },
+      {
+        id: 'cert-excel',
+        title: {
+          id: 'Sertifikat Kepesertaan Jago Excel',
+          en: 'Jago Excel Training Certificate'
+        },
+        category: {
+          id: 'Sertifikat Pelatihan',
+          en: 'Training Certificate'
+        },
+        date: {
+          id: '10 Juni 2026',
+          en: 'June 10, 2026'
+        },
+        issuer: 'YEC.CO.ID (Yureka Edukasi Cipta)',
+        logoHtml: `
+          <div class="w-10 h-10 rounded-lg bg-emerald-700 text-white font-bold text-xs flex items-center justify-center">
+            XLS
+          </div>
+        `,
+        aboutTitle: {
+          id: 'Tentang Sertifikat Ini',
+          en: 'About This Certificate'
+        },
+        description: {
+          id: 'Sertifikat kepesertaan kelas pelatihan "Jago Excel" yang diselenggarakan oleh YEC.CO.ID (Nomor: 025/YEC-BKT/SK-TCJEO/VI/2026) untuk penguasaan pengolahan data, rumus fungsi, dan administrasi lembar kerja Microsoft Excel.',
+          en: 'Certificate of participation in the "Jago Excel" training class organized by YEC.CO.ID (Number: 025/YEC-BKT/SK-TCJEO/VI/2026) covering data processing, spreadsheet formulas, and Microsoft Excel administration.'
+        },
+        image: 'img/excl.jpeg',
+        credentialUrl: ''
+      }
+    ];
+
+    // Helper untuk mengambil teks sesuai bahasa aktif
+    function getLocalized(val) {
+      if (val && typeof val === 'object') {
+        return val[currentLang] || val.id || '';
+      }
+      return val || '';
+    }
+
+    // Render Kartu Proyek di Halaman Utama
+    const projectCardsGrid = document.getElementById('project-cards-grid');
+    const certificateCardsList = document.getElementById('certificate-cards-list');
+    const homeView = document.getElementById('home-view');
+    const projectDetailView = document.getElementById('project-detail-view');
+    const certificateDetailView = document.getElementById('certificate-detail-view');
+
+    let currentProjectIndex = 0;
+    let currentSlideIndex = 0;
+    let currentCertIndex = null;
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'id' ? 'en' : 'id';
+      applyLanguage();
+    }
+
+    function applyLanguage() {
+      const dict = I18N[currentLang];
+      document.documentElement.lang = currentLang;
+
+      // Update indikator tombol bahasa di desktop & mobile
+      ['desktop', 'mobile'].forEach((mode) => {
+        const idSpan = document.getElementById(`lang-id-${mode}`);
+        const enSpan = document.getElementById(`lang-en-${mode}`);
+        if (idSpan && enSpan) {
+          if (currentLang === 'id') {
+            idSpan.className = 'text-neutral-900';
+            enSpan.className = 'text-neutral-400';
+          } else {
+            idSpan.className = 'text-neutral-400';
+            enSpan.className = 'text-neutral-900';
+          }
+        }
+      });
+
+      // Terjemahkan seluruh elemen statis dengan atribut data-i18n
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+
+      // Render ulang kartu proyek & sertifikat dalam bahasa terpilih
+      renderProjectCards();
+      renderCertificateCards();
+
+      // Jika sedang membuka halaman detail proyek atau sertifikat, perbarui juga isinya
+      if (!projectDetailView.classList.contains('hidden')) {
+        renderProjectDetail();
+        updateDetailSlide();
+      }
+      if (!certificateDetailView.classList.contains('hidden') && currentCertIndex !== null) {
+        openCertificateDetail(currentCertIndex, true);
+      }
+    }
+
+    function renderProjectCards() {
+      if (!projectCardsGrid) return;
+      projectCardsGrid.innerHTML = DATA_PROYEK.map((proj, index) => {
+        const title = getLocalized(proj.title);
+        const shortDesc = getLocalized(proj.shortDesc);
+        return `
+        <article
+          onclick="openProjectDetail(${index})"
+          class="group cursor-pointer rounded-2xl border border-neutral-200 bg-white overflow-hidden hover:border-neutral-900 transition flex flex-col"
+        >
+          <div class="aspect-[16/10] bg-neutral-100 overflow-hidden border-b border-neutral-200">
+            <img
+              src="${proj.images[0]}"
+              alt="${title}"
+              onerror="if(!this.dataset.triedPng){this.dataset.triedPng='1';this.src=this.src.replace(/\.jpg$/i,'.png');}else if(!this.dataset.triedJpeg){this.dataset.triedJpeg='1';this.src=this.src.replace(/\.png$/i,'.jpeg');}else{this.onerror=null;this.src='https://placehold.co/800x500/f5f5f5/171717?text=${encodeURIComponent(title)}';}"
+              class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300"
+            />
+          </div>
+          <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-bold text-neutral-900 group-hover:underline">
+                ${title}
+              </h3>
+              <p class="text-sm text-neutral-600 mt-2 leading-relaxed">
+                ${shortDesc}
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 mt-4 pt-4 border-t border-neutral-100">
+              ${proj.tech.map((t) => `
+                <span class="px-2.5 py-0.5 rounded bg-neutral-100 text-neutral-800 text-xs font-medium">${t}</span>
+              `).join('')}
+            </div>
+          </div>
+        </article>
+      `;
+      }).join('');
+    }
+
+    function openProjectDetail(index) {
+      currentProjectIndex = index;
+      currentSlideIndex = 0;
+      renderProjectDetail();
+      homeView.classList.add('hidden');
+      certificateDetailView.classList.add('hidden');
+      projectDetailView.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleSpecsAccordion() {
+      const content = document.getElementById('specs-content');
+      const arrow = document.getElementById('specs-arrow');
+      if (content && arrow) {
+        const isHidden = content.classList.toggle('hidden');
+        arrow.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
+      }
+    }
+
+    function changeSlide(delta) {
+      const proj = DATA_PROYEK[currentProjectIndex];
+      const total = proj.images.length;
+      currentSlideIndex = (currentSlideIndex + delta + total) % total;
+      updateDetailSlide();
+    }
+
+    function goToSlide(idx) {
+      currentSlideIndex = idx;
+      updateDetailSlide();
+    }
+
+    function updateDetailSlide() {
+      const proj = DATA_PROYEK[currentProjectIndex];
+      const mainImg = document.getElementById('detail-main-image');
+      const counter = document.getElementById('detail-slide-counter');
+      if (mainImg) {
+        delete mainImg.dataset.triedPng;
+        delete mainImg.dataset.triedJpeg;
+        mainImg.src = proj.images[currentSlideIndex];
+      }
+      if (counter) {
+        counter.textContent = `${currentSlideIndex + 1} / ${proj.images.length}`;
+      }
+      proj.images.forEach((_, idx) => {
+        const thumb = document.getElementById(`detail-thumb-${idx}`);
+        if (thumb) {
+          thumb.classList.toggle('border-neutral-900', idx === currentSlideIndex);
+          thumb.classList.toggle('opacity-100', idx === currentSlideIndex);
+          thumb.classList.toggle('border-neutral-200', idx !== currentSlideIndex);
+          thumb.classList.toggle('opacity-60', idx !== currentSlideIndex);
+        }
+      });
+    }
+
+    function closeProjectDetail(targetSection) {
+      projectDetailView.classList.add('hidden');
+      certificateDetailView.classList.add('hidden');
+      homeView.classList.remove('hidden');
+      if (targetSection) {
+        const el = document.querySelector(targetSection);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderProjectDetail() {
+      const proj = DATA_PROYEK[currentProjectIndex];
+      const dict = I18N[currentLang];
+      const title = getLocalized(proj.title);
+      const shortDesc = getLocalized(proj.shortDesc);
+      const role = getLocalized(proj.role);
+      const client = getLocalized(proj.client);
+      const platform = getLocalized(proj.platform);
+      const summary = getLocalized(proj.summary);
+      const problem = getLocalized(proj.problem);
+      const solution = getLocalized(proj.solution);
+      const result = getLocalized(proj.result);
+
+      projectDetailView.innerHTML = `
+        <!-- Breadcrumb Navigasi -->
+        <nav class="flex flex-wrap items-center gap-2 text-xs font-medium text-neutral-600 mb-6">
+          <button type="button" onclick="closeProjectDetail('#tentang')" class="px-3.5 py-1.5 rounded-xl border border-neutral-200 bg-white hover:border-neutral-900 text-neutral-800 transition">
+            ${dict.breadcrumb_home}
+          </button>
+          <span class="text-neutral-400">&rsaquo;</span>
+          <button type="button" onclick="closeProjectDetail('#proyek')" class="px-3.5 py-1.5 rounded-xl border border-neutral-200 bg-white hover:border-neutral-900 text-neutral-800 transition">
+            ${dict.breadcrumb_projects}
+          </button>
+          <span class="text-neutral-400">&rsaquo;</span>
+          <span class="px-3.5 py-1.5 rounded-xl border border-neutral-200 bg-neutral-50 text-neutral-900 font-semibold">
+            ${title}
+          </span>
+        </nav>
+
+        <!-- Judul & Deskripsi Singkat -->
+        <h1 class="text-2xl sm:text-3xl font-bold text-neutral-900 tracking-tight">${title}</h1>
+        <p class="text-sm sm:text-base text-neutral-600 mt-2 leading-relaxed">${shortDesc}</p>
+
+        <!-- Accordion Spesifikasi Proyek -->
+        <div class="mt-6 rounded-2xl border border-neutral-200 bg-white overflow-hidden">
+          <button
+            type="button"
+            onclick="toggleSpecsAccordion()"
+            class="w-full p-4 flex items-center justify-between text-left hover:bg-neutral-50 transition"
+          >
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-lg bg-neutral-100 text-neutral-900 flex items-center justify-center text-xs font-bold">i</span>
+              <span class="text-sm font-bold text-neutral-900">${dict.proj_specs}</span>
+            </div>
+            <svg id="specs-arrow" class="w-4 h-4 text-neutral-500 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="specs-content" class="hidden px-4 pb-4 pt-2 border-t border-neutral-100 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+            <div>
+              <span class="text-neutral-500 block">${dict.proj_year}</span>
+              <span class="font-semibold text-neutral-900">${proj.year}</span>
+            </div>
+            <div>
+              <span class="text-neutral-500 block">${dict.proj_role}</span>
+              <span class="font-semibold text-neutral-900">${role}</span>
+            </div>
+            <div>
+              <span class="text-neutral-500 block">${dict.proj_client}</span>
+              <span class="font-semibold text-neutral-900">${client}</span>
+            </div>
+            <div>
+              <span class="text-neutral-500 block">${dict.proj_platform}</span>
+              <span class="font-semibold text-neutral-900">${platform}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Galeri Screenshot & Slider -->
+        <div class="mt-6 rounded-2xl border border-neutral-200 bg-white overflow-hidden">
+          <div class="aspect-[16/10] bg-neutral-100 overflow-hidden">
+            <img
+              id="detail-main-image"
+              src="${proj.images[0]}"
+              alt="${title}"
+              onerror="if(!this.dataset.triedPng){this.dataset.triedPng='1';this.src=this.src.replace(/\.jpg$/i,'.png');}else if(!this.dataset.triedJpeg){this.dataset.triedJpeg='1';this.src=this.src.replace(/\.png$/i,'.jpeg');}else{this.onerror=null;this.src='https://placehold.co/900x560/f5f5f5/171717?text=${encodeURIComponent(title)}';}"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <div class="px-5 py-3.5 border-t border-neutral-200 flex items-center justify-between text-sm">
+            <button type="button" onclick="changeSlide(-1)" class="p-1.5 rounded-lg hover:bg-neutral-100 text-neutral-700" aria-label="Sebelumnya">
+              &lsaquo;
+            </button>
+            <span id="detail-slide-counter" class="text-xs font-medium text-neutral-600">1 / ${proj.images.length}</span>
+            <button type="button" onclick="changeSlide(1)" class="p-1.5 rounded-lg hover:bg-neutral-100 text-neutral-700" aria-label="Berikutnya">
+              &rsaquo;
+            </button>
+          </div>
+        </div>
+
+        <!-- Thumbnail Gambar -->
+        <div class="grid grid-cols-3 gap-3 mt-3">
+          ${proj.images.map((imgSrc, idx) => `
+            <button
+              type="button"
+              id="detail-thumb-${idx}"
+              onclick="goToSlide(${idx})"
+              class="aspect-[16/10] rounded-xl border-2 overflow-hidden bg-neutral-100 transition ${idx === 0 ? 'border-neutral-900 opacity-100' : 'border-neutral-200 opacity-60'}"
+            >
+              <img
+                src="${imgSrc}"
+                alt="Preview ${idx + 1}"
+                onerror="if(!this.dataset.triedPng){this.dataset.triedPng='1';this.src=this.src.replace(/\.jpg$/i,'.png');}else if(!this.dataset.triedJpeg){this.dataset.triedJpeg='1';this.src=this.src.replace(/\.png$/i,'.jpeg');}else{this.onerror=null;this.src='https://placehold.co/400x250/f5f5f5/171717?text=Preview+${idx + 1}';}"
+                class="w-full h-full object-cover"
+              />
+            </button>
+          `).join('')}
+        </div>
+
+        <!-- Kartu Studi Kasus: Ringkasan, Masalah, Solusi, Hasil, Teknologi -->
+        <div class="space-y-4 mt-6">
+          <div class="p-5 sm:p-6 rounded-2xl border border-neutral-200 bg-white">
+            <h2 class="text-base font-bold text-neutral-900 mb-2">${dict.proj_summary}</h2>
+            <p class="text-sm text-neutral-700 leading-relaxed">${summary}</p>
+          </div>
+
+          <div class="p-5 sm:p-6 rounded-2xl border border-neutral-200 bg-white">
+            <h2 class="text-base font-bold text-neutral-900 mb-2">${dict.proj_problem}</h2>
+            <p class="text-sm text-neutral-700 leading-relaxed">${problem}</p>
+          </div>
+
+          <div class="p-5 sm:p-6 rounded-2xl border border-neutral-200 bg-white">
+            <h2 class="text-base font-bold text-neutral-900 mb-2">${dict.proj_solution}</h2>
+            <p class="text-sm text-neutral-700 leading-relaxed">${solution}</p>
+          </div>
+
+          <div class="p-5 sm:p-6 rounded-2xl border border-neutral-200 bg-white">
+            <h2 class="text-base font-bold text-neutral-900 mb-2">${dict.proj_result}</h2>
+            <p class="text-sm text-neutral-700 leading-relaxed">${result}</p>
+          </div>
+
+          <div class="p-5 sm:p-6 rounded-2xl border border-neutral-200 bg-white">
+            <h2 class="text-base font-bold text-neutral-900 mb-3">${dict.proj_tech}</h2>
+            <div class="flex flex-wrap gap-2">
+              ${proj.tech.map((t) => `
+                <span class="px-3 py-1 rounded-lg border border-neutral-200 bg-neutral-50 text-xs font-medium text-neutral-800">${t}</span>
+              `).join('')}
+            </div>
+
+            <div class="mt-5">
+              ${proj.isInternal ? `
+                <button type="button" disabled class="w-full py-3 px-4 rounded-xl bg-neutral-500 text-white text-sm font-medium cursor-not-allowed flex items-center justify-center gap-2">
+                  <span>${dict.proj_demo}</span>
+                </button>
+                <div class="mt-3 p-3.5 rounded-xl bg-neutral-100 text-xs text-neutral-600 flex items-start gap-2.5">
+                  <span class="w-4 h-4 rounded-full bg-neutral-500 text-white text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">i</span>
+                  <span>${dict.proj_internal_note}</span>
+                </div>
+              ` : `
+                <a href="${proj.demoUrl}" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white text-sm font-medium transition flex items-center justify-center gap-2">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" />
+                  </svg>
+                  <span>${dict.proj_demo}</span>
+                </a>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    renderProjectCards();
+
+    // Render Daftar Kartu Sertifikat di Halaman Utama
+    function renderCertificateCards() {
+      certificateCardsList.innerHTML = DATA_SERTIFIKAT.map((cert, index) => {
+        const title = getLocalized(cert.title);
+        const category = getLocalized(cert.category);
+        const date = getLocalized(cert.date);
+        return `
+        <article
+          onclick="openCertificateDetail(${index})"
+          class="group cursor-pointer rounded-2xl border border-neutral-200 bg-white p-4 sm:p-5 flex items-center justify-between gap-4 hover:border-neutral-900 transition"
+        >
+          <div class="flex items-center gap-4 min-w-0">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl border border-neutral-200 bg-white flex items-center justify-center shrink-0">
+              ${cert.logoHtml}
+            </div>
+            <div class="min-w-0">
+              <h3 class="text-base sm:text-lg font-bold text-neutral-900 leading-snug">
+                ${title}
+              </h3>
+              <p class="text-xs sm:text-sm text-neutral-500 mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                <span>${category}</span>
+                <span class="text-neutral-300">|</span>
+                <span>${date}</span>
+              </p>
+            </div>
+          </div>
+
+          <span class="text-neutral-500 group-hover:text-neutral-900 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+            </svg>
+          </span>
+        </article>
+      `;
+      }).join('');
+    }
+
+    function openCertificateDetail(index, keepScroll = false) {
+      currentCertIndex = index;
+      const cert = DATA_SERTIFIKAT[index];
+      const dict = I18N[currentLang];
+      const title = getLocalized(cert.title);
+      const aboutTitle = getLocalized(cert.aboutTitle);
+      const description = getLocalized(cert.description);
+
+      certificateDetailView.innerHTML = `
+        <!-- Breadcrumb Navigasi -->
+        <nav class="flex flex-wrap items-center gap-2 text-xs font-medium text-neutral-600 mb-6">
+          <button type="button" onclick="closeCertificateDetail('#tentang')" class="px-3.5 py-1.5 rounded-xl border border-neutral-200 bg-white hover:border-neutral-900 text-neutral-800 transition">
+            ${dict.breadcrumb_home}
+          </button>
+          <span class="text-neutral-400">&rsaquo;</span>
+          <button type="button" onclick="closeCertificateDetail('#sertifikat')" class="px-3.5 py-1.5 rounded-xl border border-neutral-200 bg-white hover:border-neutral-900 text-neutral-800 transition">
+            ${dict.breadcrumb_certs}
+          </button>
+          <span class="text-neutral-400">&rsaquo;</span>
+          <span class="px-3.5 py-1.5 rounded-xl border border-neutral-200 bg-neutral-50 text-neutral-900 font-semibold">
+            ${title}
+          </span>
+        </nav>
+
+        <!-- Judul Sertifikat -->
+        <h1 class="text-2xl sm:text-3xl font-bold text-neutral-900 tracking-tight">
+          ${title}
+        </h1>
+
+        <!-- Tentang Sertifikat -->
+        <div class="mt-5">
+          <div class="flex items-center gap-2 text-sm font-bold text-neutral-900">
+            <span class="w-5 h-5 rounded-full bg-neutral-900 text-white text-[11px] font-bold flex items-center justify-center shrink-0">i</span>
+            <span>${aboutTitle}</span>
+          </div>
+          <p class="text-sm sm:text-base text-neutral-600 mt-2.5 leading-relaxed">
+            ${description}
+          </p>
+        </div>
+
+        <!-- Tombol Lihat Kredensial -->
+        <div class="mt-6">
+          ${cert.credentialUrl ? `
+            <a
+              href="${cert.credentialUrl}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full py-3.5 px-5 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white text-sm font-semibold transition flex items-center justify-center gap-2"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" />
+              </svg>
+              <span>${dict.cert_credential}</span>
+            </a>
+          ` : `
+            <button
+              type="button"
+              onclick="openCertLightbox('${title.replace(/'/g, "\\'")}', '${cert.image}')"
+              class="w-full py-3.5 px-5 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white text-sm font-semibold transition flex items-center justify-center gap-2"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" />
+              </svg>
+              <span>${dict.cert_credential}</span>
+            </button>
+          `}
+        </div>
+
+        <!-- Bingkai Gambar Sertifikat -->
+        <div class="mt-6 p-4 sm:p-6 rounded-2xl border border-neutral-200 bg-white">
+          <div class="rounded-xl border border-neutral-200 bg-neutral-50 overflow-hidden">
+            <img
+              src="${cert.image}"
+              alt="${title}"
+              onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src=this.src.replace('.jpeg','.jpg');}else{this.onerror=null;this.src='https://placehold.co/900x620/fafafa/171717?text=${encodeURIComponent(title + ' — ' + cert.issuer)}';}"
+              class="w-full h-auto object-contain"
+            />
+          </div>
+        </div>
+      `;
+
+      homeView.classList.add('hidden');
+      projectDetailView.classList.add('hidden');
+      certificateDetailView.classList.remove('hidden');
+      if (!keepScroll) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function closeCertificateDetail(targetSection) {
+      currentCertIndex = null;
+      certificateDetailView.classList.add('hidden');
+      projectDetailView.classList.add('hidden');
+      homeView.classList.remove('hidden');
+      if (targetSection) {
+        const el = document.querySelector(targetSection);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function openCertLightbox(title, imgSrc) {
+      const lightbox = document.getElementById('cert-lightbox');
+      const lbTitle = document.getElementById('cert-lightbox-title');
+      const lbImg = document.getElementById('cert-lightbox-img');
+      if (lightbox && lbTitle && lbImg) {
+        lbTitle.textContent = title;
+        delete lbImg.dataset.triedJpg;
+        lbImg.src = imgSrc;
+        lbImg.onerror = function () {
+          if (!this.dataset.triedJpg) {
+            this.dataset.triedJpg = '1';
+            this.src = this.src.replace('.jpeg', '.jpg');
+          } else {
+            this.onerror = null;
+            this.src = 'https://placehold.co/900x620/fafafa/171717?text=' + encodeURIComponent(title);
+          }
+        };
+        lightbox.classList.remove('hidden');
+      }
+    }
+
+    function closeCertLightbox() {
+      const lightbox = document.getElementById('cert-lightbox');
+      if (lightbox) lightbox.classList.add('hidden');
+    }
+
+    renderCertificateCards();
+
+    // Saat menu navigasi atas diklik ketika berada di halaman detail, kembali ke beranda dulu
+    document.querySelectorAll('header a[href^="#"]').forEach((navLink) => {
+      navLink.addEventListener('click', (e) => {
+        if (!projectDetailView.classList.contains('hidden') || !certificateDetailView.classList.contains('hidden')) {
+          e.preventDefault();
+          closeProjectDetail(navLink.getAttribute('href'));
+        }
+      });
+    });
+
+    // 1. Toggle Menu Navigasi di Layar HP
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconMenu = document.getElementById('icon-menu');
+    const iconClose = document.getElementById('icon-close');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      iconMenu.classList.toggle('hidden', !isHidden);
+      iconClose.classList.toggle('hidden', isHidden);
+    });
+
+    // Tutup menu HP otomatis setelah salah satu link diklik
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconMenu.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    // 2. Fitur Salin Email ke Clipboard (Modern Clipboard API + Fallback)
+    const copyEmailBtn = document.getElementById('copy-email-btn');
+    const copyEmailText = document.getElementById('copy-email-text');
+    const copyIcon = document.getElementById('copy-icon');
+    const checkIcon = document.getElementById('check-icon');
+
+    function showCopiedFeedback() {
+      copyEmailText.textContent = I18N[currentLang].btn_email_copied;
+      copyIcon.classList.add('hidden');
+      checkIcon.classList.remove('hidden');
+
+      setTimeout(() => {
+        copyEmailText.textContent = I18N[currentLang].btn_copy_email;
+        copyIcon.classList.remove('hidden');
+        checkIcon.classList.add('hidden');
+      }, 2000);
+    }
+
+    function fallbackCopyEmail(email) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = email;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+
+      try {
+        document.execCommand('copy');
+        showCopiedFeedback();
+      } catch (err) {
+        // Abaikan jika browser membatasi akses clipboard
+      }
+
+      document.body.removeChild(tempInput);
+    }
+
+    copyEmailBtn.addEventListener('click', async () => {
+      const email = 'muhammadqiyanu3@gmail.com';
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(email);
+          showCopiedFeedback();
+        } catch (err) {
+          fallbackCopyEmail(email);
+        }
+      } else {
+        fallbackCopyEmail(email);
+      }
+    });
+  </script>
+</body>
+</html>
