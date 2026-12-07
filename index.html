@@ -619,137 +619,53 @@
   <!-- ===================================================================== -->
   <script>
     // =======================================================================
-    // KONFIGURASI DWIBAHASA (ID / EN)
-    // =======================================================================
-    let currentLang = 'id';
-
-    const I18N = {
-      id: {
-        nav_about: 'Tentang',
-        nav_exp: 'Pengalaman',
-        nav_projects: 'Proyek',
-        nav_skills: 'Keahlian',
-        nav_certs: 'Sertifikat',
-        nav_contact: 'Kontak',
-        hero_bio: 'Saya berfokus pada pengembangan web full-stack yang mencakup pembuatan antarmuka frontend responsif hingga perancangan logika backend dan database relasional. Lulusan D3 Teknik Informatika Universitas Dian Nuswantoro dengan pengalaman magang di PT Telkom Regional III Semarang. Saya terbiasa mengintegrasikan frontend dan backend secara menyeluruh serta memanfaatkan teknologi AI untuk menghadirkan aplikasi web yang terstruktur, cepat, dan siap digunakan.',
-        open_to_work: 'Terbuka untuk bekerja',
-        btn_view_projects: 'Lihat Proyek',
-        btn_whatsapp: 'Hubungi WhatsApp',
-        btn_copy_email: 'Salin Email',
-        btn_email_copied: 'Email Tersalin',
-        btn_download_cv: 'Unduh CV',
-        exp_heading: 'Pengalaman Magang',
-        exp_role: 'Magang Web Developer',
-        exp_period: 'Des 2024 – Apr 2025',
-        exp_point_1: 'Membuat dan mengimplementasikan fitur baru pada sistem pendaftaran magang menggunakan PHP, Laravel MVC, dan MySQL sesuai kebutuhan user.',
-        exp_point_2: 'Mentransformasikan desain UI/UX dari System Analyst menjadi kode HTML5, CSS3, dan JavaScript untuk antarmuka yang responsif.',
-        exp_point_3: 'Melakukan debugging, pengujian perangkat lunak, dan monitoring database untuk menjaga performa aplikasi.',
-        exp_point_4: 'Berkolaborasi lintas tim bersama System Analyst dan Web Developer.',
-        edu_heading: 'Pendidikan',
-        edu_degree: 'D3 Teknik Informatika',
-        edu_thesis_title: 'Tugas Akhir: “Sistem Pendaftaran Magang PT Telkom Regional III Semarang Berbasis Website dan Mobile”',
-        edu_thesis_desc: 'Membangun sistem pendaftaran magang berbasis web dan mobile menggunakan PHP, Laravel, JavaScript, dan MySQL dengan penerapan konsep MVC, optimasi database relasional, serta tampilan responsif.',
-        projects_heading: 'Proyek',
-        projects_hint: 'Klik proyek untuk melihat detail',
-        skills_heading: 'Keahlian',
-        skill_cat_lang: 'Bahasa Pemrograman',
-        skill_desc_lang: 'Bahasa inti pemrograman yang digunakan dalam pengembangan frontend maupun backend.',
-        skill_desc_fe: 'Teknologi markup, styling, dan framework UI untuk membangun antarmuka web responsif.',
-        skill_cat_be: 'Backend & Arsitektur',
-        skill_desc_be: 'Framework dan konsep pengembangan sisi server untuk aplikasi web dan API.',
-        skill_desc_db: 'Sistem basis data dan layanan backend untuk penyimpanan serta pengelolaan data aplikasi.',
-        skill_cat_tools: 'Infrastruktur & Tools',
-        skill_desc_tools: 'Version control, pengujian API, serta perangkat kerja sehari-hari.',
-        skill_desc_ai: 'Pemanfaatan asisten AI untuk mempercepat penulisan kode, debugging, analisis masalah, dan produktivitas kerja.',
-        certs_heading: 'Sertifikat',
-        certs_hint: 'Klik sertifikat untuk melihat detail',
-        contact_heading: 'Kontak',
-        contact_desc: 'Silakan hubungi saya melalui WhatsApp, email, LinkedIn, maupun GitHub untuk diskusi pekerjaan maupun pembuatan website.',
-        contact_wa: 'WhatsApp / Telepon',
-        btn_close: 'Tutup',
-        breadcrumb_home: 'Beranda',
-        breadcrumb_projects: 'Proyek',
-        breadcrumb_certs: 'Sertifikat',
-        proj_specs: 'Spesifikasi Proyek',
-        proj_year: 'Tahun',
-        proj_role: 'Peran',
-        proj_client: 'Kategori',
-        proj_platform: 'Platform',
-        proj_summary: 'Ringkasan Proyek',
-        proj_problem: 'Latar Belakang Masalah',
-        proj_solution: 'Solusi yang Dibangun',
-        proj_result: 'Hasil & Dampak',
-        proj_tech: 'Teknologi yang Digunakan',
-        proj_demo: 'Lihat Live Demo',
-        proj_internal_note: 'Aplikasi ini bersifat internal perusahaan sehingga tautan demo publik tidak tersedia.',
-        cert_credential: 'Lihat Kredensial / Perbesar Sertifikat'
-      },
-      en: {
-        nav_about: 'About',
-        nav_exp: 'Experience',
-        nav_projects: 'Projects',
-        nav_skills: 'Skills',
-        nav_certs: 'Certificates',
-        nav_contact: 'Contact',
-        hero_bio: 'I focus on full-stack web development, covering responsive frontend interfaces as well as backend logic and relational database architecture. An Associate Degree (D3) graduate in Informatics Engineering from Universitas Dian Nuswantoro with internship experience at PT Telkom Regional III Semarang. I specialize in end-to-end frontend-backend integration and leveraging AI tools to deliver structured, fast, and production-ready web applications.',
-        open_to_work: 'Open to work',
-        btn_view_projects: 'View Projects',
-        btn_whatsapp: 'Contact WhatsApp',
-        btn_copy_email: 'Copy Email',
-        btn_email_copied: 'Email Copied',
-        btn_download_cv: 'Download CV',
-        exp_heading: 'Internship Experience',
-        exp_role: 'Web Developer Intern',
-        exp_period: 'Dec 2024 – Apr 2025',
-        exp_point_1: 'Built and implemented new features on the internship registration system using PHP, Laravel MVC, and MySQL according to user requirements.',
-        exp_point_2: 'Translated UI/UX designs from System Analysts into clean HTML5, CSS3, and JavaScript code for responsive interfaces.',
-        exp_point_3: 'Performed debugging, software testing, and database monitoring to maintain optimal application performance.',
-        exp_point_4: 'Collaborated cross-functionally with System Analysts and Web Developers.',
-        edu_heading: 'Education',
-        edu_degree: 'Associate Degree (D3) in Informatics Engineering',
-        edu_thesis_title: 'Final Project: “Web and Mobile-Based Internship Registration System for PT Telkom Regional III Semarang”',
-        edu_thesis_desc: 'Developed a web and mobile-based internship registration platform using PHP, Laravel, JavaScript, and MySQL applying MVC architecture, relational database optimization, and responsive UI.',
-        projects_heading: 'Projects',
-        projects_hint: 'Click a project to view details',
-        skills_heading: 'Skills',
-        skill_cat_lang: 'Programming Languages',
-        skill_desc_lang: 'Core programming languages used across frontend and backend development.',
-        skill_desc_fe: 'Markup, styling, and UI frameworks for building responsive web interfaces.',
-        skill_cat_be: 'Backend & Architecture',
-        skill_desc_be: 'Server-side frameworks and architectural concepts for web apps and APIs.',
-        skill_desc_db: 'Database engines and backend services for structured data storage and management.',
-        skill_cat_tools: 'Infrastructure & Tools',
-        skill_desc_tools: 'Version control, API testing, and daily development tools.',
-        skill_desc_ai: 'Leveraging AI assistants to accelerate coding, debugging, problem analysis, and workflow productivity.',
-        certs_heading: 'Certificates',
-        certs_hint: 'Click a certificate to view details',
-        contact_heading: 'Contact',
-        contact_desc: 'Feel free to reach out via WhatsApp, email, LinkedIn, or GitHub for job opportunities or web development projects.',
-        contact_wa: 'WhatsApp / Phone',
-        btn_close: 'Close',
-        breadcrumb_home: 'Home',
-        breadcrumb_projects: 'Projects',
-        breadcrumb_certs: 'Certificates',
-        proj_specs: 'Project Specifications',
-        proj_year: 'Year',
-        proj_role: 'Role',
-        proj_client: 'Category',
-        proj_platform: 'Platform',
-        proj_summary: 'Project Summary',
-        proj_problem: 'Problem Background',
-        proj_solution: 'Built Solution',
-        proj_result: 'Results & Impact',
-        proj_tech: 'Technologies Used',
-        proj_demo: 'View Live Demo',
-        proj_internal_note: 'This is an internal company application, so a public demo link is unavailable.',
-        cert_credential: 'View Credential / Zoom Certificate'
-      }
-    };
-
-    // =======================================================================
-    // DATA PROYEK (4 PROYEK ASLI — DWIBAHASA ID & EN)
+    // DATA PROYEK (5 PROYEK ASLI — DWIBAHASA ID & EN)
     // =======================================================================
     const DATA_PROYEK = [
+      {
+        id: 'dapur-qr',
+        title: {
+          id: 'DapurQR — Sistem Pemesanan QR & Dapur Real-Time',
+          en: 'DapurQR — Real-Time QR Ordering & Kitchen System'
+        },
+        shortDesc: {
+          id: 'Platform pemesanan mandiri berbasis QR Code meja untuk kafe dan restoran dengan sinkronisasi WebSocket real-time, pelacakan status dapur, serta manajemen operasional kasir terpusat.',
+          en: 'Table QR Code self-ordering platform for cafes and restaurants featuring real-time WebSocket synchronization, kitchen status tracking, and centralized cashier operations management.'
+        },
+        images: ['img/dapur.jpg', 'img/pelanggan.jpg', 'img/dasb.jpg'],
+        year: '2026',
+        role: {
+          id: 'Full-Stack Web Developer',
+          en: 'Full-Stack Web Developer'
+        },
+        client: {
+          id: 'Proyek Mandiri (DapurQR App)',
+          en: 'Personal Project (DapurQR App)'
+        },
+        platform: {
+          id: 'Website (Desktop & Mobile)',
+          en: 'Website (Desktop & Mobile)'
+        },
+        summary: {
+          id: 'DapurQR adalah aplikasi web fullstack pemesanan mandiri berbasis QR Code meja untuk kafe dan restoran yang dirancang agar pelanggan dapat langsung memindai QR, memilih menu, dan melakukan pembayaran tanpa perlu mengunduh aplikasi maupun mendaftar akun. Aplikasi ini menghubungkan layar ponsel pelanggan langsung ke dashboard kasir dan dapur secara real-time untuk mempercepat alur pelayanan dari meja hingga penyajian.',
+          en: 'DapurQR is a full-stack table QR Code self-ordering web application for cafes and restaurants designed so customers can instantly scan a QR code, select menu items, and complete payment without downloading an app or registering an account. It connects customer mobile screens directly to cashier and kitchen dashboards in real-time to accelerate service from table to serving.'
+        },
+        problem: {
+          id: 'Proses pemesanan konvensional di kafe sering kali menimbulkan antrean panjang di meja kasir saat jam sibuk dan meningkatkan risiko kesalahan pencatatan pesanan manual. Di sisi lain, sistem pemesanan digital yang mengharuskan pelanggan menginstal aplikasi atau membuat akun terlebih dahulu sering membuat pelanggan enggan menggunakannya, sementara staf dapur membutuhkan visibilitas status antrean dan panggilan bantuan meja yang terpusat.',
+          en: 'Conventional ordering processes in cafes often create long queues at the cashier counter during peak hours and increase the risk of manual order recording errors. Meanwhile, digital ordering systems that require customers to install an app or create an account often discourage usage, while kitchen staff need centralized visibility into queue statuses and table assistance calls.'
+        },
+        solution: {
+          id: 'Membangun aplikasi web fullstack responsif menggunakan Next.js (App Router) dan TypeScript dengan antarmuka modern berbasis Tailwind CSS, terintegrasi dengan database relasional PostgreSQL dan kanal WebSocket melalui Supabase Realtime. Sistem dilengkapi halaman pemesanan pelanggan dinamis (/order/[table]) dengan fitur varian cepat, kode voucher promo, perhitungan pajak PB1 10%, serta struk digital siap cetak, dan dashboard operasional staf (/admin) yang dilengkapi proteksi PIN, notifikasi suara otomatis, timer SLA dapur, denah meja live, manajemen menu CRUD, ekspor laporan Excel, serta generator QR Code meja siap cetak, lalu di-deploy secara production di Vercel.',
+          en: 'Built a responsive full-stack web application using Next.js (App Router) and TypeScript with a modern Tailwind CSS interface, integrated with a PostgreSQL relational database and WebSocket channels via Supabase Realtime. The system features a dynamic customer ordering page (/order/[table]) with quick variants, promo voucher codes, 10% PB1 tax calculation, and printable digital receipts, alongside a staff operations dashboard (/admin) equipped with PIN protection, automated sound alerts, kitchen SLA timers, live table floor plans, CRUD menu management, Excel report exports, and a printable table QR Code generator, deployed in production on Vercel.'
+        },
+        result: {
+          id: 'Pelanggan dapat memesan menu dan memantau status masak secara langsung dari ponsel dalam hitungan detik tanpa hambatan registrasi, sementara staf kasir dan dapur menerima setiap pesanan baru maupun panggilan bantuan meja secara instan tanpa perlu menyegarkan (refresh) halaman. Sistem secara otomatis menghitung ringkasan omset harian, analitik menu terlaris, serta menghasilkan stiker QR Code unik untuk setiap meja secara terpusat di database cloud.',
+          en: 'Customers can order menu items and track cooking status directly from their phones within seconds without registration friction, while cashier and kitchen staff receive every new order and table assistance call instantaneously without refreshing the page. The system automatically calculates daily revenue summaries, best-selling menu analytics, and generates unique QR Code stickers for each table centrally in the cloud database.'
+        },
+        tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Supabase', 'PostgreSQL', 'Realtime WebSocket', 'Vercel'],
+        isInternal: false,
+        demoUrl: 'https://dapur-qr.vercel.app/'
+      },
       {
         id: 'gajiku-tracker',
         title: {
@@ -761,7 +677,7 @@
           en: 'Web-based monthly salary tracking, personal cash flow, and expense control platform built with Laravel RESTful API architecture, Sanctum token authentication, and multi-user data isolation.'
         },
         // Foto pertama menampilkan halaman utama/masuk (img/masuk.jpg)
-        images: ['img/login.jpg', 'img/masuk.jpg', 'img/daftar.jpg'],
+        images: ['img/masuk.jpg', 'img/login.jpg', 'img/daftar.jpg'],
         year: '2026',
         role: {
           id: 'Full-Stack Web Developer',
@@ -1043,6 +959,164 @@
         credentialUrl: ''
       }
     ];
+
+    // =======================================================================
+    // STATE BAHASA & KAMUS TERJEMAHAN (ID & EN)
+    // =======================================================================
+    let currentLang = 'id';
+
+    const I18N = {
+      id: {
+        nav_about: 'Tentang',
+        nav_exp: 'Pengalaman',
+        nav_projects: 'Proyek',
+        nav_skills: 'Keahlian',
+        nav_certs: 'Sertifikat',
+        nav_contact: 'Kontak',
+        hero_bio:
+          'Saya berfokus pada pengembangan web full-stack yang mencakup pembuatan antarmuka frontend responsif hingga perancangan logika backend dan database relasional. Lulusan D3 Teknik Informatika Universitas Dian Nuswantoro dengan pengalaman magang di PT Telkom Regional III Semarang. Saya terbiasa mengintegrasikan frontend dan backend secara menyeluruh serta memanfaatkan teknologi AI untuk menghadirkan aplikasi web yang terstruktur, cepat, dan siap digunakan.',
+        open_to_work: 'Terbuka untuk bekerja',
+        btn_view_projects: 'Lihat Proyek',
+        btn_whatsapp: 'Hubungi WhatsApp',
+        btn_copy_email: 'Salin Email',
+        btn_email_copied: 'Email Tersalin',
+        btn_download_cv: 'Unduh CV',
+        exp_heading: 'Pengalaman Magang',
+        exp_role: 'Magang Web Developer',
+        exp_period: 'Des 2024 – Apr 2025',
+        exp_point_1:
+          'Membuat dan mengimplementasikan fitur baru pada sistem pendaftaran magang menggunakan PHP, Laravel MVC, dan MySQL sesuai kebutuhan user.',
+        exp_point_2:
+          'Mentransformasikan desain UI/UX dari System Analyst menjadi kode HTML5, CSS3, dan JavaScript untuk antarmuka yang responsif.',
+        exp_point_3:
+          'Melakukan debugging, pengujian perangkat lunak, dan monitoring database untuk menjaga performa aplikasi.',
+        exp_point_4:
+          'Berkolaborasi lintas tim bersama System Analyst dan Web Developer.',
+        edu_heading: 'Pendidikan',
+        edu_degree: 'D3 Teknik Informatika',
+        edu_thesis_title:
+          'Tugas Akhir: “Sistem Pendaftaran Magang PT Telkom Regional III Semarang Berbasis Website dan Mobile”',
+        edu_thesis_desc:
+          'Membangun sistem pendaftaran magang berbasis web dan mobile menggunakan PHP, Laravel, JavaScript, dan MySQL dengan penerapan konsep MVC, optimasi database relasional, serta tampilan responsif.',
+        projects_heading: 'Proyek',
+        projects_hint: 'Klik proyek untuk melihat detail',
+        skills_heading: 'Keahlian',
+        skill_cat_lang: 'Bahasa Pemrograman',
+        skill_desc_lang:
+          'Bahasa inti pemrograman yang digunakan dalam pengembangan frontend maupun backend.',
+        skill_desc_fe:
+          'Teknologi markup, styling, dan framework UI untuk membangun antarmuka web responsif.',
+        skill_cat_be: 'Backend & Arsitektur',
+        skill_desc_be:
+          'Framework dan konsep pengembangan sisi server untuk aplikasi web dan API.',
+        skill_desc_db:
+          'Sistem basis data dan layanan backend untuk penyimpanan serta pengelolaan data aplikasi.',
+        skill_cat_tools: 'Infrastruktur & Tools',
+        skill_desc_tools:
+          'Version control, pengujian API, serta perangkat kerja sehari-hari.',
+        skill_desc_ai:
+          'Pemanfaatan asisten AI untuk mempercepat penulisan kode, debugging, analisis masalah, dan produktivitas kerja.',
+        certs_heading: 'Sertifikat',
+        certs_hint: 'Klik sertifikat untuk melihat detail',
+        contact_heading: 'Kontak',
+        contact_desc:
+          'Silakan hubungi saya melalui WhatsApp, email, LinkedIn, maupun GitHub untuk diskusi pekerjaan maupun pembuatan website.',
+        contact_wa: 'WhatsApp / Telepon',
+        btn_close: 'Tutup',
+        breadcrumb_home: 'Beranda',
+        breadcrumb_projects: 'Proyek',
+        breadcrumb_certs: 'Sertifikat',
+        proj_specs: 'Spesifikasi Proyek',
+        proj_year: 'Tahun',
+        proj_role: 'Peran',
+        proj_client: 'Kategori',
+        proj_platform: 'Platform',
+        proj_summary: 'Ringkasan Proyek',
+        proj_problem: 'Latar Belakang Masalah',
+        proj_solution: 'Solusi yang Dibangun',
+        proj_result: 'Hasil & Dampak',
+        proj_tech: 'Teknologi yang Digunakan',
+        proj_demo: 'Kunjungi Live Demo',
+        proj_internal_note:
+          'Aplikasi ini merupakan sistem internal dan tidak dapat diakses secara publik.',
+        cert_credential: 'Lihat Kredensial'
+      },
+      en: {
+        nav_about: 'About',
+        nav_exp: 'Experience',
+        nav_projects: 'Projects',
+        nav_skills: 'Skills',
+        nav_certs: 'Certificates',
+        nav_contact: 'Contact',
+        hero_bio:
+          'I focus on full-stack web development covering responsive frontend interfaces through backend logic and relational database design. An Associate Degree (D3) graduate in Informatics Engineering from Universitas Dian Nuswantoro with internship experience at PT Telkom Regional III Semarang. I am experienced in end-to-end frontend-backend integration and leveraging AI tools to build structured, fast, and production-ready web applications.',
+        open_to_work: 'Open to work',
+        btn_view_projects: 'View Projects',
+        btn_whatsapp: 'Contact WhatsApp',
+        btn_copy_email: 'Copy Email',
+        btn_email_copied: 'Email Copied',
+        btn_download_cv: 'Download CV',
+        exp_heading: 'Internship Experience',
+        exp_role: 'Web Developer Intern',
+        exp_period: 'Dec 2024 – Apr 2025',
+        exp_point_1:
+          'Developed and implemented new features for the internship registration system using PHP, Laravel MVC, and MySQL based on user requirements.',
+        exp_point_2:
+          'Transformed UI/UX designs from the System Analyst into responsive HTML5, CSS3, and JavaScript interfaces.',
+        exp_point_3:
+          'Performed debugging, software testing, and database monitoring to maintain application performance.',
+        exp_point_4:
+          'Collaborated cross-functionally with System Analysts and Web Developers.',
+        edu_heading: 'Education',
+        edu_degree: 'Associate Degree (D3) in Informatics Engineering',
+        edu_thesis_title:
+          'Final Project: “Web and Mobile-Based Internship Registration System for PT Telkom Regional III Semarang”',
+        edu_thesis_desc:
+          'Built a web and mobile internship registration system using PHP, Laravel, JavaScript, and MySQL applying MVC architecture, relational database optimization, and responsive design.',
+        projects_heading: 'Projects',
+        projects_hint: 'Click a project to view details',
+        skills_heading: 'Skills',
+        skill_cat_lang: 'Programming Languages',
+        skill_desc_lang:
+          'Core programming languages used across frontend and backend development.',
+        skill_desc_fe:
+          'Markup, styling, and UI framework technologies for building responsive web interfaces.',
+        skill_cat_be: 'Backend & Architecture',
+        skill_desc_be:
+          'Server-side frameworks and architectural concepts for web applications and APIs.',
+        skill_desc_db:
+          'Database systems and backend services for storing and managing application data.',
+        skill_cat_tools: 'Infrastructure & Tools',
+        skill_desc_tools:
+          'Version control, API testing, and daily development tools.',
+        skill_desc_ai:
+          'Leveraging AI assistants to accelerate coding, debugging, problem analysis, and overall productivity.',
+        certs_heading: 'Certificates',
+        certs_hint: 'Click a certificate to view details',
+        contact_heading: 'Contact',
+        contact_desc:
+          'Feel free to reach out via WhatsApp, email, LinkedIn, or GitHub for job opportunities or web development inquiries.',
+        contact_wa: 'WhatsApp / Phone',
+        btn_close: 'Close',
+        breadcrumb_home: 'Home',
+        breadcrumb_projects: 'Projects',
+        breadcrumb_certs: 'Certificates',
+        proj_specs: 'Project Specifications',
+        proj_year: 'Year',
+        proj_role: 'Role',
+        proj_client: 'Category',
+        proj_platform: 'Platform',
+        proj_summary: 'Project Summary',
+        proj_problem: 'Problem Statement',
+        proj_solution: 'Solution Built',
+        proj_result: 'Results & Impact',
+        proj_tech: 'Technologies Used',
+        proj_demo: 'Visit Live Demo',
+        proj_internal_note:
+          'This application is an internal system and is not publicly accessible.',
+        cert_credential: 'View Credential'
+      }
+    };
 
     // Helper untuk mengambil teks sesuai bahasa aktif
     function getLocalized(val) {
