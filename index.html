@@ -143,7 +143,7 @@
                 <rect width="20" height="14" x="2" y="7" rx="2" ry="2" />
                 <path stroke-linecap="round" stroke-linejoin="round" d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16" />
               </svg>
-              <span data-i18n="open_to_work">Terbuka untuk bekerja</span>
+              <span data-i18n="open_to_work">Terbuka untuk bekerja &amp; freelance</span>
             </span>
 
             <span class="inline-flex items-center gap-1.5 text-neutral-600">
@@ -307,9 +307,17 @@
 
         <!-- 3. BAGIAN PROYEK & PENGEMBANGAN -->
         <section id="proyek" class="py-14 border-b border-neutral-200">
-          <div class="flex items-baseline justify-between mb-6">
+          <div class="flex items-baseline justify-between mb-3">
             <h2 data-i18n="projects_heading" class="text-2xl font-bold text-neutral-900">Proyek</h2>
             <span data-i18n="projects_hint" class="text-xs text-neutral-500">Klik proyek untuk melihat detail</span>
+          </div>
+
+          <!-- Catatan Demo untuk Recruiter -->
+          <div class="mb-6 flex items-start gap-2.5 px-4 py-3 rounded-xl bg-neutral-50 border border-neutral-200 text-xs sm:text-sm text-neutral-600 leading-relaxed">
+            <span class="w-4 h-4 rounded-full bg-neutral-800 text-white text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">i</span>
+            <p data-i18n="projects_demo_note">
+              Catatan Demo: Untuk memudahkan pengujian, akses pengguna dan admin sengaja disatukan dalam satu tautan demo. Pada implementasi produksi, hak akses dan portal masing-masing peran tetap dipisahkan sesuai standar keamanan (RBAC).
+            </p>
           </div>
 
           <!-- Container Kartu Proyek (Diisi otomatis dari DATA_PROYEK di JavaScript) -->
@@ -1024,7 +1032,7 @@
           nav_contact: 'Kontak',
           hero_bio:
             'Saya berfokus pada pengembangan web full-stack yang mencakup pembuatan antarmuka frontend responsif hingga perancangan logika backend dan database relasional. Lulusan D3 Teknik Informatika Universitas Dian Nuswantoro dengan pengalaman magang di PT Telkom Regional III Semarang. Saya terbiasa mengintegrasikan frontend dan backend secara menyeluruh serta memanfaatkan teknologi AI untuk menghadirkan aplikasi web yang terstruktur, cepat, dan siap digunakan.',
-          open_to_work: 'Terbuka untuk bekerja',
+          open_to_work: 'Terbuka untuk bekerja & freelance',
           btn_view_projects: 'Lihat Proyek',
           btn_whatsapp: 'Hubungi WhatsApp',
           btn_copy_email: 'Salin Email',
@@ -1049,6 +1057,8 @@
             'Membangun sistem pendaftaran magang berbasis web dan mobile menggunakan PHP, Laravel, JavaScript, dan MySQL dengan penerapan konsep MVC, optimasi database relasional, serta tampilan responsif.',
           projects_heading: 'Proyek',
           projects_hint: 'Klik proyek untuk melihat detail',
+          projects_demo_note:
+            'Catatan Demo: Untuk memudahkan pengujian, akses pengguna dan admin sengaja disatukan dalam satu tautan demo. Pada implementasi produksi, hak akses dan portal masing-masing peran tetap dipisahkan sesuai standar keamanan (RBAC).',
           skills_heading: 'Keahlian',
           skill_cat_lang: 'Bahasa Pemrograman',
           skill_desc_lang:
@@ -1100,7 +1110,7 @@
           nav_contact: 'Contact',
           hero_bio:
             'I focus on full-stack web development covering responsive frontend interfaces through backend logic and relational database design. An Associate Degree (D3) graduate in Informatics Engineering from Universitas Dian Nuswantoro with internship experience at PT Telkom Regional III Semarang. I am experienced in end-to-end frontend-backend integration and leveraging AI tools to build structured, fast, and production-ready web applications.',
-          open_to_work: 'Open to work',
+          open_to_work: 'Open to work & freelance',
           btn_view_projects: 'View Projects',
           btn_whatsapp: 'Contact WhatsApp',
           btn_copy_email: 'Copy Email',
@@ -1125,6 +1135,8 @@
             'Built a web and mobile internship registration system using PHP, Laravel, JavaScript, and MySQL applying MVC architecture, relational database optimization, and responsive design.',
           projects_heading: 'Projects',
           projects_hint: 'Click a project to view details',
+          projects_demo_note:
+            'Demo Note: For easier testing, user and admin access are combined in a single demo link. In production deployments, access permissions and portals are strictly separated by role following security standards (RBAC).',
           skills_heading: 'Skills',
           skill_cat_lang: 'Programming Languages',
           skill_desc_lang:
